@@ -1,4 +1,4 @@
-﻿namespace StoreMovie.Api.Domain.Entities;
+﻿namespace StoreMovie.Api.Domain.Entities.Configuration;
 
 using System;
 using System.Collections.Generic;
@@ -9,8 +9,8 @@ internal class Province
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public Int32 Id { get; private set; }
-    public String Descripcion { get; set; }
-    public Int32 CountryId { get; set; }
+    public int Id { get; private set; }
+    public string Descripcion { get; set; }
+    public int CountryId { get; set; }
     public Country Country { get; set; }
 }

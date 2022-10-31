@@ -1,7 +1,7 @@
 ﻿namespace StoreMovie.Api.Application.Common.Interfaces;
 
-using StoreMovie.Api.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using StoreMovie.Api.Domain.Entities.Promotion;
 
 public interface IApplicationDbContext
 {

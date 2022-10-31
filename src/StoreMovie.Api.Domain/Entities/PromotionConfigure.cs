@@ -3,6 +3,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using StoreMovie.Api.Domain.Common;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 public class PromotionConfigure : AuditableEntity
 {
@@ -35,14 +36,14 @@ public class PromotionConfigure : AuditableEntity
 
     public Decimal? PorcentajeDeDescuento { get; private set; }
 
-    public DateTime? FechaInicio { get; private set; }
+    public DateTime? InitDate { get; private set; }
 
-    public DateTime? FechaFin { get; private set; }
+    public DateTime? EndDate { get; private set; }
 
     public Boolean Active { get; set; }
 
-    public DateTime FechaCreacion { get; private set; }
+    public DateTime CreatedDate { get; private set; }
 
-    public DateTime? FechaModificacion { get; private set; }
+    public DateTime? ModifyDate { get; private set; }
 
 }

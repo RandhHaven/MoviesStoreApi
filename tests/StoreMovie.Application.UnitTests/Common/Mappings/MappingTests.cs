@@ -2,8 +2,8 @@
 using AutoMapper;
 using StoreMovie.Api.Application.Common.EntitiesDto;
 using StoreMovie.Api.Application.Common.Mappings;
-using StoreMovie.Api.Domain.Entities;
 using NUnit.Framework;
+using StoreMovie.Api.Domain.Entities.Promotion;
 
 namespace StoreMovie.Api.Application.UnitTests.Common.Mappings;
 

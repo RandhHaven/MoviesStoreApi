@@ -1,9 +1,9 @@
 ﻿using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.PromotionApplication.Commands.CreatePromotion;
-using StoreMovie.Api.Domain.Entities;
 using FluentAssertions;
 using NUnit.Framework;
 using StoreMovie.Application.IntegrationTests;
+using StoreMovie.Api.Domain.Entities.Promotion;
 
 namespace StoreMovie.Api.Application.IntegrationTests.PromotionTest.Commands;
 

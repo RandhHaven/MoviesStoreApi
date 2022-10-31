@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.Extensions.Logging;
 using StoreMovie.Api.Application.Common.EntitiesDto;
 using StoreMovie.Api.Application.Common.Interfaces;
-using StoreMovie.Api.Domain.Entities;
+using StoreMovie.Api.Domain.Entities.Promotion;
 
 namespace StoreMovie.Api.Application.PromotionApplication.Commands.CreatePromotion;
 

@@ -1,7 +1,7 @@
 ﻿namespace StoreMovie.Api.Application.Common.EntitiesDto;
 
 using StoreMovie.Api.Application.Common.Mappings;
-using StoreMovie.Api.Domain.Entities;
+using StoreMovie.Api.Domain.Entities.Promotion;
 
 public sealed class PromotionDto : IMapFrom<Promotion>
 {
