@@ -21,6 +21,7 @@
 
     <ItemGroup>
       <Folder Include="AuthApplication\Queries\" />
+      <Folder Include="Common\EntitiesDto\UserDto\" />
     </ItemGroup>
 
 </Project>

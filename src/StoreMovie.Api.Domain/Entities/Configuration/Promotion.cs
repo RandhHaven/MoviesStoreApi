@@ -1,4 +1,4 @@
-﻿namespace StoreMovie.Api.Domain.Entities.Promotion;
+﻿namespace StoreMovie.Api.Domain.Entities.Configuration;
 
 using System.ComponentModel.DataAnnotations;
 using StoreMovie.Api.Domain.Common;

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 
-[Authorize]
+//[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 

@@ -1,5 +1,5 @@
 ﻿using StoreMovie.Api.Domain.Common;
-using StoreMovie.Api.Domain.Entities.Promotion;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 namespace StoreMovie.Api.Domain.Events;
 

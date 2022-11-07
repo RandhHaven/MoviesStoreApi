@@ -1,8 +1,8 @@
 ﻿using StoreMovie.Api.Application.PromotionApplication.Queries.GetAll;
-using StoreMovie.Api.Domain.Entities;
 using FluentAssertions;
 using NUnit.Framework;
 using StoreMovie.Application.IntegrationTests;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 namespace StoreMovie.Api.Application.IntegrationTests.TodoLists.Queries;
 

@@ -4,7 +4,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;
-using StoreMovie.Api.Domain.Entities.Promotion;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 internal sealed class DeletePromotionCommandHandler : IRequestHandler<DeletePromotionCommand, Guid?>
 {

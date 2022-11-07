@@ -3,7 +3,7 @@ using AutoMapper;
 using StoreMovie.Api.Application.Common.EntitiesDto;
 using StoreMovie.Api.Application.Common.Mappings;
 using NUnit.Framework;
-using StoreMovie.Api.Domain.Entities.Promotion;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 namespace StoreMovie.Api.Application.UnitTests.Common.Mappings;
 

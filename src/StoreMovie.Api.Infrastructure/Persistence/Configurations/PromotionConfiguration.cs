@@ -2,7 +2,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using StoreMovie.Api.Domain.Entities.Promotion;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 public class PromotionConfiguration : IEntityTypeConfiguration<Promotion>
 {

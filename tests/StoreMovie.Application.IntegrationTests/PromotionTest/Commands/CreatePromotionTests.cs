@@ -3,7 +3,7 @@ using StoreMovie.Api.Application.PromotionApplication.Commands.CreatePromotion;
 using FluentAssertions;
 using NUnit.Framework;
 using StoreMovie.Application.IntegrationTests;
-using StoreMovie.Api.Domain.Entities.Promotion;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 namespace StoreMovie.Api.Application.IntegrationTests.PromotionTest.Commands;
 
