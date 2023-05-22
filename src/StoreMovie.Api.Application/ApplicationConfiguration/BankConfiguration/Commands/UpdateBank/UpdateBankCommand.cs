@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace StoreMovie.Api.Application.ConfigurationApplication.BankConfiguration.Commands.UpdateBank;
+namespace StoreMovie.Api.Application.ApplicationConfiguration.BankConfiguration.Commands.UpdateBank;
 public sealed class UpdateBankCommand
 {
 }

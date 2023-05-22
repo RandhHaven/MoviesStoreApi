@@ -4,12 +4,11 @@ using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-internal class Country
+public class Country
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; private set; }
     public string Description { get; set; }
     public ICollection<Province> Provinces { get; set; }
-
 }

@@ -9,6 +9,12 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <Compile Remove="AuthApplication\Queries\**" />
+      <EmbeddedResource Remove="AuthApplication\Queries\**" />
+      <None Remove="AuthApplication\Queries\**" />
+    </ItemGroup>
+
+    <ItemGroup>
         <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.1.1" />
         <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="10.3.4" />
         <PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="9.0.0" />
@@ -20,8 +26,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="AuthApplication\Queries\" />
+      <Folder Include="ApplicationConfiguration\BankConfiguration\Commands\DeleteBank\" />
+      <Folder Include="ApplicationConfiguration\CountryConfiguration\Commands\CreateCountry\" />
+      <Folder Include="ApplicationConfiguration\ProvinceConfiguration\Queries\" />
       <Folder Include="Common\EntitiesDto\UserDto\" />
+      <Folder Include="ApplicationConfiguration\CountryConfiguration\Queries\" />
     </ItemGroup>
 
 </Project>

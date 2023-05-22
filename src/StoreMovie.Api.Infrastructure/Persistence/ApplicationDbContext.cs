@@ -30,10 +30,11 @@ public class ApplicationDbContext : ApiAuthorizationDbContext<ApplicationUser>, 
     }
 
     public DbSet<Promotion> Promotions => Set<Promotion>();
-    public DbSet<PromotionConfigure> PromotionsConfigure => Set<PromotionConfigure>();
-    public DbSet<MeanPayment> MeanPayments => Set<MeanPayment>();
+    public DbSet<PromotionConfigure> PromotionConfigures => Set<PromotionConfigure>();
+    public DbSet<MethodPayment> MethodPayments => Set<MethodPayment>();
     public DbSet<Bank> Banks => Set<Bank>();
-    public DbSet<ProductCategory> ProductsCategory => Set<ProductCategory>();
+    public DbSet<ProductCategory> ProductCategorys => Set<ProductCategory>();
+    public DbSet<Province> Provinces => Set<Province>();
 
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
     {

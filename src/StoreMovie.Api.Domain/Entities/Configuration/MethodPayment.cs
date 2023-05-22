@@ -3,7 +3,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-public class MeanPayment
+public class MethodPayment
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

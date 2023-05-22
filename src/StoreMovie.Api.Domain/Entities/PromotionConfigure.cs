@@ -20,7 +20,7 @@ public class PromotionConfigure : AuditableEntity
 
     public Int32? MeansPaymentId { get; set; }
 
-    public MeanPayment MeansPayment { get; set; }
+    public MethodPayment MeansPayment { get; set; }
 
     public Int32? BankId { get; set; }
 

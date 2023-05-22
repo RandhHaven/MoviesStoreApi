@@ -19,7 +19,7 @@ public static class DependencyInjection
         if (configuration.GetValue<bool>("UseInMemoryDatabase"))
         {
             services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseInMemoryDatabase("PromotionDB"));
+                options.UseInMemoryDatabase("StoreDBTest"));
         }
         else
         {

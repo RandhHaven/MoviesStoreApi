@@ -21,16 +21,16 @@ public sealed class CreatePromotionCommandHandler : IRequestHandler<CreatePromot
     }
 
     public async Task<Guid> Handle(CreatePromotionCommand request, CancellationToken cancellationToken)
-    {
-        var entityDto = new PromotionDto
-        {
-            Code = request.Code,
-            FechaCreacion = request.FechaCreacion,
-            Activo = request.Active
-            //BookAuthorGuid = Convert.ToString(Guid.NewGuid())
-        };
+    {        
         try
         {
+            var entityDto = new PromotionDto
+            {
+                Code = request.Code,
+                FechaCreacion = request.FechaCreacion,
+                Activo = request.Active
+                //BookAuthorGuid = Convert.ToString(Guid.NewGuid())
+            };
             var entity = this.mapper.Map<Promotion>(entityDto);
             this.context.Promotions.Add(entity);
             await this.context.SaveChangesAsync(cancellationToken);

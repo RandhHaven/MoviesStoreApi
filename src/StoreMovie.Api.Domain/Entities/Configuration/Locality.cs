@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace StoreMovie.Api.Domain.Entities.Configuration;
 
-internal class Locality
+public class Locality
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]

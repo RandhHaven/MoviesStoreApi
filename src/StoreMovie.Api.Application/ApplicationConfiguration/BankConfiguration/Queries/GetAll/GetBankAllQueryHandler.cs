@@ -6,7 +6,7 @@ using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 using StoreMovie.Api.Application.Common.EntitiesDto.GenericDto;
 using StoreMovie.Api.Application.Common.Interfaces;
 
-namespace StoreMovie.Api.Application.ConfigurationApplication.BankConfiguration.Queries.GetAll;
+namespace StoreMovie.Api.Application.ApplicationConfiguration.BankConfiguration.Queries.GetAll;
 
 public sealed class GetBankAllQueryHandler : IRequestHandler<GetBankAllQuery, GenericObjectDto<BankDto>>
 {

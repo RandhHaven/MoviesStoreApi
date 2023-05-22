@@ -10,18 +10,18 @@ using StoreMovie.Api.Application.Common.Interfaces;
 
 internal class UpdatePromotionCommandHandler : IRequestHandler<UpdatePromotionCommand, PromotionDto>
 {
-    private readonly IApplicationDbContext context;
-    private readonly IMapper mapper;
+    private readonly IApplicationDbContext _context;
+    private readonly IMapper _mapper;
 
-    public UpdatePromotionCommandHandler(IApplicationDbContext _context, IMapper _mapper)
+    public UpdatePromotionCommandHandler(IApplicationDbContext context, IMapper mapper)
     {
-        this.context = _context ?? throw new ArgumentNullException(nameof(_context));
-        this.mapper = _mapper ?? throw new ArgumentNullException(nameof(_mapper));
+        this._context = context ?? throw new ArgumentNullException(nameof(context));
+        this._mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
     }
 
     public async Task<PromotionDto> Handle(UpdatePromotionCommand request, CancellationToken cancellationToken)
     {
-        var entity = await this.context.Promotions
+        var entity = await this._context.Promotions
                  .FindAsync(new object[] { request.Id }, cancellationToken);
 
         if (Object.Equals(entity, null))
@@ -32,8 +32,8 @@ internal class UpdatePromotionCommandHandler : IRequestHandler<UpdatePromotionCo
         //entity.SetValorInteresCuotas(request.ValorInteresCuotas);
         //entity.SetActivo(request.Activo);
 
-        await this.context.SaveChangesAsync(cancellationToken);
-        var entityDto = this.mapper.Map<PromotionDto>(entity);
+        await this._context.SaveChangesAsync(cancellationToken);
+        var entityDto = this._mapper.Map<PromotionDto>(entity);
 
         return entityDto;
     }
