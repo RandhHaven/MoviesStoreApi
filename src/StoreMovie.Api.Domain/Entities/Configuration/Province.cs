@@ -12,6 +12,6 @@ public class Province
     public Guid Id { get; private set; }
     public int Code { get; set; } 
     public string Description { get; set; }
-    public int CountryId { get; set; }
+    public int CountryCode { get; set; }
     public Country Country { get; set; }
 }

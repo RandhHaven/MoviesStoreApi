@@ -7,6 +7,6 @@ internal class CreateProvinceCommand : IRequest<Guid>
 {
     public int Code { get; set; }
     public string Description { get; set; }
-    public int CountryId { get; set; }
+    public int Countrycode { get; set; }
     public Country Country { get; set; }
 }

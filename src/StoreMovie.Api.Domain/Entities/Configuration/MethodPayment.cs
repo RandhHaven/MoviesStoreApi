@@ -7,6 +7,7 @@ public class MethodPayment
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int Id { get; private set; }
+    public Guid Id { get; private set; }
+    public string Code { get; private set; }
     public string Description { get; set; }
 }

@@ -7,9 +7,10 @@ public class Locality
 {
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int Id { get; private set; }
+    public Guid Id { get; private set; }
+    public int Code { get; private set; }
     public string Description { get; set; }
-    public int CountryId { get; set; }
+    public int CountryCode { get; set; }
     public Country Country { get; set; }
-    public int ProvinceId { get; set; }
+    public int ProvinceCode { get; set; }
 }

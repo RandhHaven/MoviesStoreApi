@@ -9,6 +9,7 @@ public class Country
     [Key]
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public int Id { get; private set; }
+    public int Code { get; private set; }
     public string Description { get; set; }
     public ICollection<Province> Provinces { get; set; }
 }

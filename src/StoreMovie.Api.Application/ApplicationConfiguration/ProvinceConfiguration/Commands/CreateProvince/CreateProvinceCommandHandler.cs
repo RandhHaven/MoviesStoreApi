@@ -30,7 +30,7 @@ internal class CreateProvinceCommandHandler : IRequestHandler<CreateProvinceComm
                 Description = request.Description,
                 Code = request.Code,
                 Country = request.Country,
-                CountryId = request.CountryId
+                CountryCode = request.Countrycode
             };
             var entity = this._mapper.Map<Province>(entityDto);
             this._context.Provinces.Add(entity);

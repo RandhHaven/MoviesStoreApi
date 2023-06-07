@@ -26,7 +26,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="ApplicationConfiguration\BankConfiguration\Commands\DeleteBank\" />
       <Folder Include="ApplicationConfiguration\CountryConfiguration\Commands\CreateCountry\" />
       <Folder Include="ApplicationConfiguration\ProvinceConfiguration\Queries\" />
       <Folder Include="Common\EntitiesDto\UserDto\" />

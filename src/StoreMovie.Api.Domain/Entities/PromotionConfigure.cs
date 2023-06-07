@@ -13,12 +13,12 @@ public class PromotionConfigure : AuditableEntity
 
     public String Code { get; private set; }
 
-    public Guid PromotionId { get; private set; }
+    public Guid PromotionCode { get; private set; }
 
-    [ForeignKey(nameof(PromotionId))]
+    [ForeignKey(nameof(PromotionCode))]
     public virtual Promotion Promotion { get; set; }
 
-    public Int32? MeansPaymentId { get; set; }
+    public Guid? MeansPaymentCode { get; set; }
 
     public MethodPayment MeansPayment { get; set; }
 
