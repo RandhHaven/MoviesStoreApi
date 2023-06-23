@@ -4,7 +4,7 @@ using StoreMovie.Api.Domain.Entities.Configuration;
 
 namespace StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 
-internal class CountryDto : IMapFrom<CountryDto>
+public sealed class CountryDto : IMapFrom<CountryDto>
 {
     [Required]
     public int Code { get; set; }

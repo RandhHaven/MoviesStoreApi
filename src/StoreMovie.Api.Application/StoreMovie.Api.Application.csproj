@@ -27,9 +27,10 @@
 
     <ItemGroup>
       <Folder Include="ApplicationConfiguration\CountryConfiguration\Commands\CreateCountry\" />
-      <Folder Include="ApplicationConfiguration\ProvinceConfiguration\Queries\" />
+      <Folder Include="ApplicationConfiguration\ProvinceConfiguration\Queries\GetAll\" />
+      <Folder Include="ApplicationConfiguration\ProvinceConfiguration\Queries\GetAllPagination\" />
+      <Folder Include="ApplicationConfiguration\ProvinceConfiguration\Queries\GetByFilters\" />
       <Folder Include="Common\EntitiesDto\UserDto\" />
-      <Folder Include="ApplicationConfiguration\CountryConfiguration\Queries\" />
     </ItemGroup>
 
 </Project>

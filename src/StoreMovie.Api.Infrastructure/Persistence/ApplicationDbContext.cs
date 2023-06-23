@@ -35,7 +35,7 @@ public class ApplicationDbContext : ApiAuthorizationDbContext<ApplicationUser>, 
     public DbSet<Bank> Banks => Set<Bank>();
     public DbSet<ProductCategory> ProductCategorys => Set<ProductCategory>();
     public DbSet<Province> Provinces => Set<Province>();
-
+    public DbSet<Country> Countries => Set<Country>();
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
     {
         foreach (var entry in ChangeTracker.Entries<AuditableEntity>())

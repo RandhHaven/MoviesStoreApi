@@ -13,5 +13,6 @@ public interface IApplicationDbContext
     DbSet<MethodPayment> MethodPayments { get; }
     DbSet<PromotionConfigure> PromotionConfigures { get; }
     DbSet<ProductCategory> ProductCategorys { get; }
+    DbSet<Country> Countries { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }
