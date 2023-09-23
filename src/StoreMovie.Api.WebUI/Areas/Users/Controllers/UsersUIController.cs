@@ -2,9 +2,9 @@
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using StoreMovie.Api.Application.Areas.UserApplication.Commands.CreateUser;
+using StoreMovie.Api.Application.Areas.UserApplication.Commands.GetUser;
 using StoreMovie.Api.Application.Common.Models;
-using StoreMovie.Api.Application.UserApplication.Commands.CreateUser;
-using StoreMovie.Api.Application.UserApplication.Commands.GetUser;
 using StoreMovie.Api.WebUI.SharedController;
 
 [ApiController]

@@ -3,7 +3,7 @@ using StoreMovie.Api.Application.Common.Interfaces;
 using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
-using StoreMovie.Api.Application.PromotionApplication.Commands.CreatePromotion;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.CreatePromotion;
 
 namespace StoreMovie.Api.Application.UnitTests.Common.Behaviours;
 

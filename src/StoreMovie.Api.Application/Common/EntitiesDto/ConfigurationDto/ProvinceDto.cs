@@ -3,7 +3,7 @@ using StoreMovie.Api.Domain.Entities.Configuration;
 
 namespace StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 
-internal class ProvinceDto : IMapFrom<Province>
+public class ProvinceDto : IMapFrom<Province>
 {
     public int Code { get; set; }
     public string Description { get; set; }

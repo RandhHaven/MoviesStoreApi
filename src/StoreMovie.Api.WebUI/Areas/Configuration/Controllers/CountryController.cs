@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using StoreMovie.Api.Application.ApplicationConfiguration.CountryConfiguration.Queries.GetAll;
+using StoreMovie.Api.Application.Areas.ApplicationConfiguration.CountryConfiguration.Queries.GetAll;
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 using StoreMovie.Api.Application.Common.EntitiesDto.GenericDto;
 using StoreMovie.Api.WebUI.SharedController;

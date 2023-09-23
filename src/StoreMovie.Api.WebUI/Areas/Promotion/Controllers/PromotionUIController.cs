@@ -1,15 +1,15 @@
 ﻿namespace StoreMovie.Api.WebUI.Areas.Promotion.Controllers;
 
 using Microsoft.AspNetCore.Mvc;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.CreatePromotion;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.UpdatePromotion;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.UpdatePromotionValidityDate;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Queries.GetAllPagination;
 using StoreMovie.Api.Application.Common.EntitiesDto;
 using StoreMovie.Api.Application.Common.Models;
-using StoreMovie.Api.Application.PromotionApplication.Commands.CreatePromotion;
-using StoreMovie.Api.Application.PromotionApplication.Commands.DeletePromotion;
-using StoreMovie.Api.Application.PromotionApplication.Commands.UpdatePromotion;
-using StoreMovie.Api.Application.PromotionApplication.Commands.UpdatePromotionByValidityDate;
-using StoreMovie.Api.Application.PromotionApplication.Queries.GetAll;
-using StoreMovie.Api.Application.PromotionApplication.Queries.GetAllPagination;
-using StoreMovie.Api.Application.PromotionApplication.Queries.GetByFilters;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.DeletePromotion;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Queries.GetAll;
+using StoreMovie.Api.Application.Areas.PromotionApplication.Queries.GetByFilters;
 using StoreMovie.Api.WebUI.SharedController;
 
 [ApiController]

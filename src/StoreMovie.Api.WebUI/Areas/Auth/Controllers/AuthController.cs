@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using StoreMovie.Api.Application.AuthApplication.Commands;
+using StoreMovie.Api.Application.Areas.AuthApplication.Commands;
 using StoreMovie.Api.WebUI.SharedController;
 
 namespace StoreMovie.Api.WebUI.Areas.Auth.Controllers;
