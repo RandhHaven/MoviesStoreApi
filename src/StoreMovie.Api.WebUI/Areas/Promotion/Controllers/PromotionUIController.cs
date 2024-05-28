@@ -11,6 +11,7 @@ using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.DeletePromo
 using StoreMovie.Api.Application.Areas.PromotionApplication.Queries.GetAll;
 using StoreMovie.Api.Application.Areas.PromotionApplication.Queries.GetByFilters;
 using StoreMovie.Api.WebUI.SharedController;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 
 [ApiController]
 [Area("Promotion")]
@@ -53,9 +54,9 @@ public class PromotionUIController : ApiControllerBase
     }
 
     [HttpGet("GetPromotionValidityBySale")]
-    public async Task<ActionResult<GetQueryPromotionSaleDto>> GetPromotionValidityBySale(String mediosPago)
+    public async Task<ActionResult<GetQueryPromotionSaleDto>> GetPromotionValidityBySale(String paymentMethods)
     {
-        return await this.Mediator.Send(new GetPromotionValidityBySaleQuery { MediosDePago = mediosPago });
+        return await this.Mediator.Send(new GetPromotionValidityBySaleQuery { PaymentMethods = paymentMethods });
     }
 
     [HttpDelete("{id}")]
@@ -94,10 +95,10 @@ public class PromotionUIController : ApiControllerBase
     }
 
     [HttpPut]
-    [Route("[action]/{id}/{fechaInicio}/{fechaFin}")]
-    public async Task<ActionResult> UpdateValidityDate(Guid id, string fechaInicio, string fechaFin, UpdatePromotionValidityDateCommand command)
+    [Route("[action]/{id}/{initDate}/{endDate}")]
+    public async Task<ActionResult> UpdateValidityDate(Guid id, string initDate, string endDate, UpdatePromotionValidityDateCommand command)
     {
-        if (id != command.Id || fechaInicio != command.FechaInicio.ToString() || fechaFin != command.FechaFin.ToString())
+        if (id != command.Id || initDate != command.InitDate.ToString() || endDate != command.EndDate.ToString())
         {
             return BadRequest();
         }

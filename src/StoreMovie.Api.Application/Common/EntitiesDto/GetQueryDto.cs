@@ -1,4 +1,5 @@
 ﻿using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 
 namespace StoreMovie.Api.Application.Common.EntitiesDto;
 

@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using StoreMovie.Api.Application.Common.Interfaces;
 
-namespace StoreMovie.Api.Application.Areas.AuthApplication.Commands;
+namespace StoreMovie.Api.Application.Areas.AuthApplication.Commands.GetAuthenticate;
 
 public class AuthenticateCommandHandler : IRequestHandler<AuthenticateCommand, string>
 {

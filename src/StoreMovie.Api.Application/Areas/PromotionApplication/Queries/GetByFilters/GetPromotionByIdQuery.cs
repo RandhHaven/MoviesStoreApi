@@ -1,5 +1,5 @@
 ﻿using MediatR;
-using StoreMovie.Api.Application.Common.EntitiesDto;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 
 namespace StoreMovie.Api.Application.Areas.PromotionApplication.Queries.GetByFilters;
 

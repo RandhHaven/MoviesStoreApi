@@ -12,9 +12,9 @@ public sealed class CreateCountryCommandHandler : IRequestHandler<CreateCountryC
 {
     private readonly IApplicationDbContext _context;
     private readonly IMapper _mapper;
-    private readonly ILogger<CreatePromotionCommandHandler> _logger;
+    private readonly ILogger<CreateCountryCommandHandler> _logger;
 
-    public CreateCountryCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<CreatePromotionCommandHandler> logger)
+    public CreateCountryCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<CreateCountryCommandHandler> logger)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));

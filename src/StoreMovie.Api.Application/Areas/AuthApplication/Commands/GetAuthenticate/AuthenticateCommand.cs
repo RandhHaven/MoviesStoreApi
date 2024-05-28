@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using MediatR;
 
-namespace StoreMovie.Api.Application.Areas.AuthApplication.Commands;
+namespace StoreMovie.Api.Application.Areas.AuthApplication.Commands.GetAuthenticate;
 public class AuthenticateCommand : IRequest<string>
 {
     [Required(AllowEmptyStrings = false)]

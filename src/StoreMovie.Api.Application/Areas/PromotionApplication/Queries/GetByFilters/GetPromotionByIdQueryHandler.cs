@@ -3,7 +3,7 @@
 using System.Threading;
 using AutoMapper;
 using MediatR;
-using StoreMovie.Api.Application.Common.EntitiesDto;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;
 

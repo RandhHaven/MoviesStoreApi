@@ -7,6 +7,7 @@ using AutoMapper.QueryableExtensions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Application.Common.EntitiesDto;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 using StoreMovie.Api.Application.Common.Interfaces;
 
 internal sealed class GetPromotionValidityBySaleQueryHandler : IRequestHandler<GetPromotionValidityBySaleQuery, GetQueryPromotionSaleDto>

@@ -1,7 +1,7 @@
 ﻿using AutoMapper;
 using MediatR;
 using Microsoft.Extensions.Logging;
-using StoreMovie.Api.Application.Common.EntitiesDto;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Entities.Configuration;
 
@@ -27,7 +27,7 @@ public sealed class CreatePromotionCommandHandler : IRequestHandler<CreatePromot
             var entityDto = new PromotionDto
             {
                 Code = request.Code,
-                FechaCreacion = request.FechaCreacion,
+                CreateDate = request.CreateDate,
                 Activo = request.Active
                 //BookAuthorGuid = Convert.ToString(Guid.NewGuid())
             };

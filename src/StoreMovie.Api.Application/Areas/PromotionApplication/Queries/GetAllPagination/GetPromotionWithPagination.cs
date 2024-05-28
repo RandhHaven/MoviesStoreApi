@@ -1,5 +1,5 @@
 ﻿using MediatR;
-using StoreMovie.Api.Application.Common.EntitiesDto;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 using StoreMovie.Api.Application.Common.Models;
 
 namespace StoreMovie.Api.Application.Areas.PromotionApplication.Queries.GetAllPagination;

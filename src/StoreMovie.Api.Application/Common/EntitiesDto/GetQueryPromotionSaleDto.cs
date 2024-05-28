@@ -1,4 +1,6 @@
-﻿namespace StoreMovie.Api.Application.Common.EntitiesDto;
+﻿using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
+
+namespace StoreMovie.Api.Application.Common.EntitiesDto;
 
 public sealed class GetQueryPromotionSaleDto
 {

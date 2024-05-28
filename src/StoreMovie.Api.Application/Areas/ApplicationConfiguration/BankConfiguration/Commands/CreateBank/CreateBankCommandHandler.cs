@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using MediatR;
 using Microsoft.Extensions.Logging;
-using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.CreatePromotion;
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Entities.Configuration;
@@ -11,7 +10,7 @@ public class CreateBankCommandHandler : IRequestHandler<CreateBankCommand, Guid>
 {
     private readonly IApplicationDbContext _context;
     private readonly IMapper _mapper;
-    private readonly ILogger<CreatePromotionCommandHandler> _logger;
+    private readonly ILogger<CreateBankCommandHandler> _logger;
 
     /// <summary>
     /// CreateBankCommandHandler
@@ -19,11 +18,11 @@ public class CreateBankCommandHandler : IRequestHandler<CreateBankCommand, Guid>
     /// <param name="context"></param>
     /// <param name="mapper"></param>
     /// <param name="logger"></param>
-    public CreateBankCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<CreatePromotionCommandHandler> logger)
+    public CreateBankCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<CreateBankCommandHandler> logger)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
-        _mapper = mapper;
-        _logger = logger;
+        _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     public async Task<Guid> Handle(CreateBankCommand request, CancellationToken cancellationToken)

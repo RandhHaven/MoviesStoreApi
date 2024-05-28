@@ -1,14 +1,10 @@
 ﻿namespace StoreMovie.Api.Application.Areas.PromotionApplication.Commands.UpdatePromotionValidityDate;
 
 using AutoMapper;
-using AutoMapper.QueryableExtensions;
 using MediatR;
-using Microsoft.EntityFrameworkCore;
-using StoreMovie.Api.Application.Common.EntitiesDto;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;
-using StoreMovie.Api.Domain.Entities;
-
 internal class UpdatePromotionValidityDateCommandHandler : IRequestHandler<UpdatePromotionValidityDateCommand, PromotionDto>
 {
     private readonly IApplicationDbContext context;
@@ -23,7 +19,7 @@ internal class UpdatePromotionValidityDateCommandHandler : IRequestHandler<Updat
     public async Task<PromotionDto> Handle(UpdatePromotionValidityDateCommand request, CancellationToken cancellationToken)
     {
         var entity = await context.Promotions
-                .FindAsync(new object[] { request.Id, request.FechaInicio.Value, request.FechaFin.Value }, cancellationToken);
+                .FindAsync(new object[] { request.Id, request.InitDate.Value, request.EndDate.Value }, cancellationToken);
 
         if (Equals(entity, null))
         {

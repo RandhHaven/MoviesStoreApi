@@ -1,9 +1,9 @@
 ﻿using System.Runtime.Serialization;
 using AutoMapper;
-using StoreMovie.Api.Application.Common.EntitiesDto;
 using StoreMovie.Api.Application.Common.Mappings;
 using NUnit.Framework;
 using StoreMovie.Api.Domain.Entities.Configuration;
+using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 
 namespace StoreMovie.Api.Application.UnitTests.Common.Mappings;
 

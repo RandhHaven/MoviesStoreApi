@@ -11,32 +11,34 @@ namespace StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfigur
 
 public class DeleteBankCommandHandler : IRequestHandler<DeleteBankCommand, Guid>
 {
-    private readonly IApplicationDbContext context;
-    private readonly IMapper mapper;
-    private readonly ILogger<CreatePromotionCommandHandler> logger;
+    private readonly IApplicationDbContext _context;
+    private readonly IMapper _mapper;
+    private readonly ILogger<DeleteBankCommandHandler> _logger;
 
-    public DeleteBankCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<CreatePromotionCommandHandler> logger)
+    public DeleteBankCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<DeleteBankCommandHandler> logger)
     {
-        this.context = context;
-        this.mapper = mapper;
-        this.logger = logger;
+        this._context = context ?? throw new ArgumentNullException(nameof(context));
+        this._mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
+        this._logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     async Task<Guid> IRequestHandler<DeleteBankCommand, Guid>.Handle(DeleteBankCommand request, CancellationToken cancellationToken)
     {
-        var entityDelete = await this.context.Banks
+        var entityDelete = await this._context.Banks
                .Where(x => x.Code == request.Code)
                .SingleOrDefaultAsync(cancellationToken);
 
 
         if (Object.Equals(entityDelete, null))
         {
-            throw new NotFoundException($"Error Delete Promotion { nameof(Promotion) } - { request.Code }");
+            var message = $"Error Delete Promotion {nameof(Promotion)} - {request.Code}";
+            _logger.LogError(message);
+            throw new NotFoundException(message);
         }
 
-        this.context.Banks.Remove(entityDelete);
+        this._context.Banks.Remove(entityDelete);
 
-        await this.context.SaveChangesAsync(cancellationToken);
+        await this._context.SaveChangesAsync(cancellationToken);
 
         return entityDelete.Id;
     }
