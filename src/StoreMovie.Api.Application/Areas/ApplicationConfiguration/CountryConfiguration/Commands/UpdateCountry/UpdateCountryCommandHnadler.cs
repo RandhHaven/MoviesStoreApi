@@ -1,7 +1,5 @@
 ﻿using AutoMapper;
 using MediatR;
-using StoreMovie.Api.Application.Areas.ApplicationConfiguration.CountryConfiguration.Commands.CreateCountry;
-using StoreMovie.Api.Application.Common.EntitiesDto;
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;

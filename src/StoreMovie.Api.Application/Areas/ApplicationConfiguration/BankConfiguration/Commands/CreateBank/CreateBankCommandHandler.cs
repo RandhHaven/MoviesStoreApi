@@ -27,15 +27,25 @@ public class CreateBankCommandHandler : IRequestHandler<CreateBankCommand, Guid>
 
     public async Task<Guid> Handle(CreateBankCommand request, CancellationToken cancellationToken)
     {
-        var entityDto = new BankDto
+        try
         {
-            Description = request.Description,
-            Code = request.Code,
-            Active = request.Active
-        };
-        var bankEntity = _mapper.Map<Bank>(entityDto);
-        _context.Banks.Add(bankEntity);
-        await _context.SaveChangesAsync(cancellationToken);
-        return bankEntity.Id;
+            var entityDto = new BankDto
+            {
+                Description = request.Description,
+                Code = request.Code,
+                Active = request.Active
+            };
+            var bankEntity = _mapper.Map<Bank>(entityDto);
+            _context.Banks.Add(bankEntity);
+            await _context.SaveChangesAsync(cancellationToken);
+            return bankEntity.Id;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex.Message, ex);
+        }
+
+        return Guid.Empty;
+
     }
 }

@@ -14,5 +14,6 @@ public interface IApplicationDbContext
     DbSet<PromotionConfigure> PromotionConfigures { get; }
     DbSet<ProductCategory> ProductCategorys { get; }
     DbSet<Country> Countries { get; }
+    DbSet<Locality> Localitys { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }
