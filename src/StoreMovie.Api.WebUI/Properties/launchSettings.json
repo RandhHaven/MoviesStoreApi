@@ -11,6 +11,7 @@
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,
+      "launchUrl": "http://localhost:44312",
       "environmentVariables": {
         "DOTNET_ENVIRONMENT": "Development"
       }

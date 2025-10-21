@@ -4,7 +4,7 @@ using MediatR;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Application.Common.Models;
 
-internal class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Result>
+public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Result>
 {
     private readonly IIdentityService identityService;
 

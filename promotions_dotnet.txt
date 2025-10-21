@@ -1,0 +1,5 @@
+dotnet cli
+
+dotnet ef migrations add "name migrations"
+
+dotnet ef database update

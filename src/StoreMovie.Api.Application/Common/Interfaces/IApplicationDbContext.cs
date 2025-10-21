@@ -3,6 +3,7 @@
 using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Domain.Entities;
 using StoreMovie.Api.Domain.Entities.Configuration;
+using StoreMovie.Api.Domain.Entities.Users;
 
 public interface IApplicationDbContext
 {
@@ -15,5 +16,6 @@ public interface IApplicationDbContext
     DbSet<ProductCategory> ProductCategorys { get; }
     DbSet<Country> Countries { get; }
     DbSet<Locality> Localitys { get; }
+    DbSet<User> Users { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }
