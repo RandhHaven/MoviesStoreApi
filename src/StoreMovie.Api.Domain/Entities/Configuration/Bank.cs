@@ -9,7 +9,7 @@ public class Bank
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public Guid Id { get; private set; }
     [Required]
-    public string Code { get; private set; }
+    public string Code { get; set; }
     public string Description { get; set; }
     public Boolean Active { get; set; }
 }
