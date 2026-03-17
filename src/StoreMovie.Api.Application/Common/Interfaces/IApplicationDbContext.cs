@@ -8,7 +8,6 @@ using StoreMovie.Api.Domain.Entities.Users;
 public interface IApplicationDbContext
 {
     DbSet<Promotion> Promotions { get; }
-    //DbSet<PromotionConfigure> PromotionsConfigure { get; }
     DbSet<Bank> Banks { get; }
     DbSet<Province> Provinces { get; }
     DbSet<MethodPayment> MethodPayments { get; }

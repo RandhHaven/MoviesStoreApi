@@ -29,7 +29,6 @@
       <Folder Include="Areas\ApplicationConfiguration\ProductCategoryConfiguration\Queries\" />
       <Folder Include="Areas\ApplicationConfiguration\ProvinceConfiguration\Queries\GetAllPagination\" />
       <Folder Include="Areas\ApplicationConfiguration\ProvinceConfiguration\Queries\GetByFilters\" />
-      <Folder Include="Areas\SalesConfiguration\Commands\" />
       <Folder Include="Areas\SalesConfiguration\Queries\" />
     </ItemGroup>
 
