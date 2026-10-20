@@ -9,6 +9,7 @@ using Duende.IdentityServer.EntityFramework.Options;
 using Microsoft.AspNetCore.ApiAuthorization.IdentityServer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using StoreMovie.Api.Domain.Entities.Catalog;
 using StoreMovie.Api.Domain.Entities.Configuration;
 using StoreMovie.Api.Domain.Entities.Users;
 
@@ -39,6 +40,16 @@ public class ApplicationDbContext : ApiAuthorizationDbContext<ApplicationUser>, 
     public DbSet<Country> Countries => Set<Country>();
     public DbSet<Locality> Localitys => Set<Locality>();
     public DbSet<User> DbUsers => Set<User>();
+    public DbSet<Content> Contents => Set<Content>();
+    public DbSet<Movie> Movies => Set<Movie>();
+    public DbSet<Series> Series => Set<Series>();
+    public DbSet<Season> Seasons => Set<Season>();
+    public DbSet<Episode> Episodes => Set<Episode>();
+    public DbSet<Genre> Genres => Set<Genre>();
+    public DbSet<ContentGenre> ContentGenres => Set<ContentGenre>();
+    public DbSet<Person> People => Set<Person>();
+    public DbSet<ContentCredit> ContentCredits => Set<ContentCredit>();
+    public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
     {
         foreach (var entry in ChangeTracker.Entries<AuditableEntity>())

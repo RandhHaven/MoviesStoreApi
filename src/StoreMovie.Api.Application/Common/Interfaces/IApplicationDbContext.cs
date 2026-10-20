@@ -2,6 +2,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Domain.Entities;
+using StoreMovie.Api.Domain.Entities.Catalog;
 using StoreMovie.Api.Domain.Entities.Configuration;
 using StoreMovie.Api.Domain.Entities.Users;
 
@@ -16,5 +17,15 @@ public interface IApplicationDbContext
     DbSet<Country> Countries { get; }
     DbSet<Locality> Localitys { get; }
     DbSet<User> DbUsers { get; }
+    DbSet<Content> Contents { get; }
+    DbSet<Movie> Movies { get; }
+    DbSet<Series> Series { get; }
+    DbSet<Season> Seasons { get; }
+    DbSet<Episode> Episodes { get; }
+    DbSet<Genre> Genres { get; }
+    DbSet<ContentGenre> ContentGenres { get; }
+    DbSet<Person> People { get; }
+    DbSet<ContentCredit> ContentCredits { get; }
+    DbSet<MediaAsset> MediaAssets { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }
