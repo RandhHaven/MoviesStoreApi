@@ -16,7 +16,6 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Resul
     public async Task<Result> Handle(CreateUserCommand request, CancellationToken cancellationToken)
     {
         var user = await identityService.CreateUserAsync(request.Email, request.Password);
-
         return user.Result;
     }
 }

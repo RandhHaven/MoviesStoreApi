@@ -31,8 +31,8 @@ public class UsersUIController : ApiControllerBase
     }
 
     [AllowAnonymous]
-    [HttpPost]
-    public async Task<ActionResult<Result>> Create(CreateUserCommand command)
+    [HttpPost("Register")]
+    public async Task<ActionResult<Result>> Register(CreateUserCommand command)
     {
         return await Mediator.Send(command);
     }

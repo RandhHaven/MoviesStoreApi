@@ -15,6 +15,6 @@ public interface IApplicationDbContext
     DbSet<ProductCategory> ProductCategorys { get; }
     DbSet<Country> Countries { get; }
     DbSet<Locality> Localitys { get; }
-    DbSet<User> Users { get; }
+    DbSet<User> DbUsers { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }

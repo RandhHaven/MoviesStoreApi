@@ -4,7 +4,7 @@ using FluentAssertions;
 using MediatR;
 using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.DeleteBank;
 
-namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration;
+namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Command;
 
 public class DeleteBankCommandTests
 {

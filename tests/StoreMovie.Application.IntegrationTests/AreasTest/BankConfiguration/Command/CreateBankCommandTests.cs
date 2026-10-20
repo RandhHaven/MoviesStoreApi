@@ -4,7 +4,7 @@ using Xunit;
 using FluentAssertions;
 using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.CreateBank;
 
-namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration;
+namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Command;
 
 public class CreateBankCommandTests
 {

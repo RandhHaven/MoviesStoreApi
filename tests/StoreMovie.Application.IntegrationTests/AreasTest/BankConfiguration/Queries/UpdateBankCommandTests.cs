@@ -7,7 +7,7 @@ using MediatR;
 using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.UpdateBank;
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 
-namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration;
+namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Queries;
 
 public class UpdateBankCommandTests
 {

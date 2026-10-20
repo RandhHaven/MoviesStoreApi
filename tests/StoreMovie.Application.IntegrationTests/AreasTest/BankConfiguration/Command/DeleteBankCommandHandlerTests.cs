@@ -15,7 +15,7 @@ using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Entities.Configuration;
 using StoreMovie.Api.Application.Common.Exceptions;
 
-namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration;
+namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Command;
 
 public class DeleteBankCommandHandlerTests
 {

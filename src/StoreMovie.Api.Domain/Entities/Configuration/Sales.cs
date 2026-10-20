@@ -1,11 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace StoreMovie.Api.Domain.Entities.Configuration;
 
-internal class Sales
+public class Sales
 {
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public Guid Id { get; private set; }
+    [Required]
+    public string Code { get; set; }
+    public string Description { get; set; }
+    public DateTime DateInit { get; set; }
+    public DateTime DateEnd { get; set; }
 }

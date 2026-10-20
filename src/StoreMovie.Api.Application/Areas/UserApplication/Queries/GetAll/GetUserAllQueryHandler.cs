@@ -22,7 +22,7 @@ public class GetUserAllQueryHandler : IRequestHandler<GetUserAllQuery, GenericOb
     {
         var listVm = new GenericObjectDto<UserDto>
         {
-            List = await context.Users
+            List = await context.DbUsers
             .AsNoTracking()
             .ProjectTo<UserDto>(mapper.ConfigurationProvider)
             .ToListAsync(cancellationToken)

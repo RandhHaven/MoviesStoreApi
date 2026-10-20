@@ -6,7 +6,7 @@ using StoreMovie.Api.Application.ApplicationConfiguration.BankConfiguration.Quer
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 using StoreMovie.Api.Application.Common.EntitiesDto.GenericDto;
 
-namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration;
+namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Queries;
 
 public class GetBankAllQueryTests
 {

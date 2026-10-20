@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel;
 
 namespace StoreMovie.Api.Domain.Entities.Users;
 public class User
@@ -20,4 +21,5 @@ public class User
     public bool Blocked { get; set; }
     public int RoleId { get; set; }
     public DateTime LastActivity { get; set; }
+    public string Password { get; set; }
 }
