@@ -2,19 +2,15 @@
 
 namespace StoreMovie.Api.Application.Areas.PromotionApplication.Commands.CreatePromotion;
 
+/// <summary>
+/// Crea la cabecera de una promoción. Medios de pago, bancos, categorías, cuotas y descuentos
+/// pertenecen a PromotionConfigure y se cargan aparte.
+/// </summary>
 public class CreatePromotionCommand : IRequest<Guid>
 {
-    public Guid Id { get; set; }
-    public string Code { get; set; }
-    public IList<string> PaymentMethods { get; set; }
-    public IList<string> Banks { get; set; }
-    public IList<string> CategoriesProducts { get; set; }
-    public int? QuantityMaxDues { get; set; }
-    public decimal? ValueInterest { get; set; }
-    public decimal? PercentageDiscount { get; set; }
+    public int Code { get; set; }
+    public string PromotionName { get; set; } = string.Empty;
     public DateTime? InitDate { get; set; }
     public DateTime? EndDate { get; set; }
     public bool Active { get; set; }
-    public DateTime CreateDate { get; set; }
-    public DateTime? ModifyDate { get; set; }
 }

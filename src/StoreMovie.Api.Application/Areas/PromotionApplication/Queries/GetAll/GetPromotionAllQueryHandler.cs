@@ -26,7 +26,7 @@ public sealed class GetPromotionAllQueryHandler : IRequestHandler<GetPromotionAl
             ListPromotions = await context.Promotions
             .AsNoTracking()
             .ProjectTo<PromotionDto>(mapper.ConfigurationProvider)
-            .OrderBy(t => t.Activo)
+            .OrderByDescending(t => t.Active)
             .ToListAsync(cancellationToken)
         };
         return listVm;

@@ -18,17 +18,18 @@ public class PromotionConfigure : AuditableEntity
     [ForeignKey(nameof(PromotionCode))]
     public virtual Promotion Promotion { get; set; }
 
-    public Guid? MeansPaymentCode { get; set; }
+    // Medio de pago, banco y categoría son opcionales: una línea sin valor aplica a todos.
+    public Guid? MeansPaymentId { get; set; }
 
-    public MethodPayment MeansPayment { get; set; }
+    public MethodPayment? MeansPayment { get; set; }
 
-    public Int32? BankId { get; set; }
+    public Guid? BankId { get; set; }
 
-    public Bank Bank { get; set; }
+    public Bank? Bank { get; set; }
 
-    public Int32? ProductCategoryId { get; set; }
+    public Guid? ProductCategoryId { get; set; }
 
-    public ProductCategory ProductCategory { get; set; }
+    public ProductCategory? ProductCategory { get; set; }
 
     public Int32? DuesQuanty { get; private set; }
 

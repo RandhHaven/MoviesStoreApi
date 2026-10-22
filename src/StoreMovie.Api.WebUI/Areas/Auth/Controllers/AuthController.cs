@@ -7,10 +7,12 @@ using StoreMovie.Api.WebUI.SharedController;
 
 namespace StoreMovie.Api.WebUI.Areas.Auth.Controllers;
 
+[Route("api/auth")]
 public class AuthController : ApiControllerBase
 {
-    [HttpPost]
-    [Route("~/get/token")]
+    // ~/get/token es la ruta anterior; se mantiene porque MoviesStoreMobile la consume.
+    [HttpPost("token")]
+    [HttpPost("~/get/token")]
     [Consumes("application/x-www-form-urlencoded")]
     [ProducesResponseType(typeof(String), 200)]
     public async Task<ActionResult<String>> Authenticate([FromForm] AuthenticateCommand user)
@@ -25,10 +27,9 @@ public class AuthController : ApiControllerBase
         }
     }
 
-    [HttpPost]
-    [Route("~/post/create")]
+    [HttpPost("users")]
     [Consumes("application/x-www-form-urlencoded")]
-    [ProducesResponseType(typeof(String), 200)]    
+    [ProducesResponseType(typeof(String), 200)]
     public async Task<ActionResult<Result>> Create([FromForm] CreateAuthenticateCommand command)
     {
         return await Mediator.Send(command);

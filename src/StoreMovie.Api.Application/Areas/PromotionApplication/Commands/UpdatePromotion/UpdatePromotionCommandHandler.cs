@@ -3,18 +3,18 @@
 using System.Threading;
 using System.Threading.Tasks;
 using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using MediatR;
-using Microsoft.Extensions.Logging;
-using StoreMovie.Api.Application.Areas.PromotionApplication.Commands.DeletePromotion;
+using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
-internal class UpdatePromotionCommandHandler : IRequestHandler<UpdatePromotionCommand, PromotionDto?>
+internal class UpdatePromotionCommandHandler : IRequestHandler<UpdatePromotionCommand, PromotionDto>
 {
     private readonly IApplicationDbContext _context;
     private readonly IMapper _mapper;
-    private readonly ILogger<UpdatePromotionCommandHandler> logger;
 
     /// <summary>
     /// UpdatePromotionCommandHandler
@@ -22,39 +22,33 @@ internal class UpdatePromotionCommandHandler : IRequestHandler<UpdatePromotionCo
     /// <param name="context"></param>
     /// <param name="mapper"></param>
     /// <exception cref="ArgumentNullException"></exception>
-    public UpdatePromotionCommandHandler(IApplicationDbContext context, IMapper mapper, ILogger<UpdatePromotionCommandHandler> _logger)
+    public UpdatePromotionCommandHandler(IApplicationDbContext context, IMapper mapper)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
         _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-        logger = _logger ?? throw new ArgumentNullException(nameof(_logger));
     }
 
-    public async Task<PromotionDto?> Handle(UpdatePromotionCommand request, CancellationToken cancellationToken)
+    public async Task<PromotionDto> Handle(UpdatePromotionCommand request, CancellationToken cancellationToken)
     {
-        PromotionDto entityDto = null;
-        try
+        var entity = await _context.Promotions
+             .FindAsync(new object[] { request.Id }, cancellationToken);
+
+        if (entity is null)
         {
-            var entity = await _context.Promotions
-                 .FindAsync(new object[] { request.Id }, cancellationToken);
-
-            if (Equals(entity, null))
-            {
-                throw new NotFoundException($"Error Modify Promotion: {nameof(PromotionDto)}, {request.Id}");
-            }
-
-            //entity.SetValorInteresCuotas(request.ValorInteresCuotas);
-            //entity.SetActivo(request.Activo);
-
-            await _context.SaveChangesAsync(cancellationToken);
-            entityDto = _mapper.Map<PromotionDto>(entity);
-
-            return entityDto;
+            throw new NotFoundException(nameof(Promotion), request.Id);
         }
-        catch (Exception ex)
-        {
-            logger.LogError(ex.Message, ex);
-        }
-        return entityDto;
-        
+
+        // Medios de pago, bancos, categorías, cuotas y descuentos pertenecen a PromotionConfigure
+        // y todavía no se actualizan desde este comando.
+        entity.SetValidity(request.InitDate, request.EndDate);
+        entity.Active = request.Active;
+
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return await _context.Promotions
+            .AsNoTracking()
+            .Where(p => p.Id == entity.Id)
+            .ProjectTo<PromotionDto>(_mapper.ConfigurationProvider)
+            .SingleAsync(cancellationToken);
     }
 }

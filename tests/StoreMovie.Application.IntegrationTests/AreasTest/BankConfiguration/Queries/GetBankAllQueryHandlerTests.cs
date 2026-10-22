@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Moq;
 using FluentAssertions;
 using Xunit;
-using StoreMovie.Api.Application.ApplicationConfiguration.BankConfiguration.Queries.GetAll;
+using StoreMovie.Api.Application.Areas.ConfigurationApplication.BankConfiguration.Queries.GetAll;
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 using StoreMovie.Api.Application.Common.EntitiesDto.GenericDto;
 using StoreMovie.Api.Application.Common.Interfaces;

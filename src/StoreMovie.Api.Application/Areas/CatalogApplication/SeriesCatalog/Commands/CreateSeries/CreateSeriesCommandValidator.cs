@@ -1,0 +1,19 @@
+﻿using FluentValidation;
+using StoreMovie.Api.Application.Areas.CatalogApplication.Common;
+using StoreMovie.Api.Application.Common.Interfaces;
+
+namespace StoreMovie.Api.Application.Areas.CatalogApplication.SeriesCatalog.Commands.CreateSeries;
+
+public sealed class CreateSeriesCommandValidator : ContentCommandValidator<CreateSeriesCommand>
+{
+    public CreateSeriesCommandValidator(IApplicationDbContext context) : base(context)
+    {
+        RuleFor(v => v.EndYear)
+            .GreaterThanOrEqualTo(v => v.ReleaseYear)
+            .When(v => v.EndYear.HasValue);
+
+        RuleFor(v => v.EndYear)
+            .Null().WithMessage("An ongoing series cannot have an end year.")
+            .When(v => v.Ongoing);
+    }
+}

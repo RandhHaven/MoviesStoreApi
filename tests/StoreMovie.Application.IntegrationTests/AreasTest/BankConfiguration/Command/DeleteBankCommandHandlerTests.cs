@@ -10,7 +10,7 @@ using Moq;
 using Xunit;
 using MediatR;
 using FluentAssertions;
-using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.DeleteBank;
+using StoreMovie.Api.Application.Areas.ConfigurationApplication.BankConfiguration.Commands.DeleteBank;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Entities.Configuration;
 using StoreMovie.Api.Application.Common.Exceptions;

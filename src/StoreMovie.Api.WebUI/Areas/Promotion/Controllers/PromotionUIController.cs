@@ -15,96 +15,77 @@ using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 
 [ApiController]
 [Area("Promotion")]
+[Route("api/promotions")]
 public class PromotionUIController : ApiControllerBase
 {
     [HttpGet]
-    [Route("[action]")]
-    public async Task<ActionResult<PaginatedList<PromotionDto>>> GetOrderWithPagination([FromQuery] GetPromotionWithPagination query)
+    public async Task<ActionResult<PaginatedList<PromotionDto>>> GetPromotions([FromQuery] GetPromotionWithPagination query)
     {
         return await Mediator.Send(query);
     }
 
-    [HttpGet]
-    public async Task<ActionResult<GetQueryDto>> Get()
-    {
-        return await this.Mediator.Send(new GetPromotionAllQuery());
-    }
-
-    [HttpGet("GetPromotionById/{id}")]
+    [HttpGet("{id}")]
     public async Task<ActionResult<PromotionDto>> GetPromotionById(Guid id)
     {
-        return await this.Mediator.Send(new GetPromotionByIdQuery { Id  = id });
+        return await this.Mediator.Send(new GetPromotionByIdQuery { Id = id });
     }
 
-    [HttpGet("GetPromotionValiditys")]
-    public async Task<ActionResult<GetQueryDto>> GetPromotionValiditys()
+    /// <summary>
+    /// Promociones vigentes hoy o, si se indica <paramref name="date"/>, en esa fecha.
+    /// </summary>
+    [HttpGet("valid")]
+    public async Task<ActionResult<GetQueryDto>> GetValidPromotions([FromQuery] DateTime? date)
     {
+        if (date.HasValue)
+        {
+            return await this.Mediator.Send(new GetPromotionValidityByDateQuery { Date = date.Value });
+        }
+
         return await this.Mediator.Send(new GetPromotionValiditysQuery());
     }
 
-    [HttpGet("GetPromotionValidityByDate/{validateDate}")]
-    public async Task<ActionResult<GetQueryDto>> GetPromotionValidityByDate(String validateDate)
+    /// <summary>
+    /// Condiciones vigentes aplicables a una venta, filtradas por medio de pago, banco y categoría.
+    /// </summary>
+    [HttpGet("valid/by-sale")]
+    public async Task<ActionResult<GetQueryPromotionSaleDto>> GetValidPromotionsBySale([FromQuery] GetPromotionValidityBySaleQuery query)
     {
-        DateTime dateTime;
-        if (!DateTime.TryParse(validateDate, out dateTime))
-        {
-            return BadRequest();
-        }
-        return await this.Mediator.Send(new GetPromotionValidityByDateQuery { Date = dateTime });
-    }
-
-    [HttpGet("GetPromotionValidityBySale")]
-    public async Task<ActionResult<GetQueryPromotionSaleDto>> GetPromotionValidityBySale(String paymentMethods)
-    {
-        return await this.Mediator.Send(new GetPromotionValidityBySaleQuery { PaymentMethods = paymentMethods });
-    }
-
-    [HttpDelete("{id}")]
-    public async Task<ActionResult> Delete(Guid id)
-    {
-        await this.Mediator.Send(new DeletePromotionCommand { Id = id });
-        return NoContent();
+        return await this.Mediator.Send(query);
     }
 
     [HttpPost]
-    [Route("[action]")]
     public async Task<ActionResult<Guid>> Create(CreatePromotionCommand command)
     {
-        try
-        {
-            return await Mediator.Send(command);
-        }
-        catch (Exception)
-        {
-            return BadRequest();
-        }
+        var id = await Mediator.Send(command);
+        return CreatedAtAction(nameof(GetPromotionById), new { id }, id);
     }
 
-    [HttpPut]
-    [Route("[action]/{id}")]
-    public async Task<ActionResult> Update(Guid id, UpdatePromotionCommand command)
+    [HttpPut("{id}")]
+    public async Task<ActionResult<PromotionDto>> Update(Guid id, UpdatePromotionCommand command)
     {
         if (id != command.Id)
         {
             return BadRequest();
         }
 
-        await Mediator.Send(command);
-
-        return NoContent();
+        return await Mediator.Send(command);
     }
 
-    [HttpPut]
-    [Route("[action]/{id}/{initDate}/{endDate}")]
-    public async Task<ActionResult> UpdateValidityDate(Guid id, string initDate, string endDate, UpdatePromotionValidityDateCommand command)
+    [HttpPut("{id}/validity")]
+    public async Task<ActionResult<PromotionDto>> UpdateValidityDate(Guid id, UpdatePromotionValidityDateCommand command)
     {
-        if (id != command.Id || initDate != command.InitDate.ToString() || endDate != command.EndDate.ToString())
+        if (id != command.Id)
         {
             return BadRequest();
         }
 
-        await Mediator.Send(command);
+        return await Mediator.Send(command);
+    }
 
+    [HttpDelete("{id}")]
+    public async Task<ActionResult> Delete(Guid id)
+    {
+        await this.Mediator.Send(new DeletePromotionCommand { Id = id });
         return NoContent();
     }
 }

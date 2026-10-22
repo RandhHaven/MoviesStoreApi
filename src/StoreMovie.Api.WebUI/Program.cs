@@ -26,6 +26,13 @@ public class Program
 
                 var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
                 var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+                var configuration = services.GetRequiredService<IConfiguration>();
+
+                await ApplicationDbContextSeed.SeedDefaultUserAsync(
+                    userManager,
+                    roleManager,
+                    configuration["Seed:Administrator:Email"],
+                    configuration["Seed:Administrator:Password"]);
             }
             catch (Exception ex)
             {

@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using Xunit;
 using FluentAssertions;
 using MediatR;
-using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.UpdateBank;
+using StoreMovie.Api.Application.Areas.ConfigurationApplication.BankConfiguration.Commands.UpdateBank;
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 
 namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Queries;

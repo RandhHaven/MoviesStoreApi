@@ -2,7 +2,7 @@ using System;
 using Xunit;
 using FluentAssertions;
 using MediatR;
-using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.DeleteBank;
+using StoreMovie.Api.Application.Areas.ConfigurationApplication.BankConfiguration.Commands.DeleteBank;
 
 namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Command;
 

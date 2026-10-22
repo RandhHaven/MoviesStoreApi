@@ -5,7 +5,7 @@ using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 
 public sealed class UpdatePromotionValidityDateCommand : IRequest<PromotionDto>
 {
-    public Guid Id { get; private set; }
-    public DateTime? InitDate { get; private set; }
-    public DateTime? EndDate { get; private set; }
+    public Guid Id { get; set; }
+    public DateTime? InitDate { get; set; }
+    public DateTime? EndDate { get; set; }
 }

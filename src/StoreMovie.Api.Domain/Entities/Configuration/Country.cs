@@ -12,4 +12,13 @@ public class Country
     public int Code { get; private set; }
     public string Description { get; set; }
     public ICollection<Province> Provinces { get; set; }
+
+    public static Country Create(int code, string description)
+    {
+        return new Country
+        {
+            Code = code,
+            Description = description
+        };
+    }
 }

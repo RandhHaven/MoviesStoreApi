@@ -704,7 +704,7 @@ namespace StoreMovie.Api.Infrastructure.Migrations
 
                     b.HasIndex("CountryId");
 
-                    b.ToTable("Localitys");
+                    b.ToTable("Localities");
                 });
 
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Configuration.MethodPayment", b =>
@@ -741,7 +741,7 @@ namespace StoreMovie.Api.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ProductCategorys");
+                    b.ToTable("ProductCategories");
                 });
 
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Configuration.Promotion", b =>
@@ -819,10 +819,7 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                     b.Property<bool>("Active")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("BankId")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("BankId1")
+                    b.Property<Guid?>("BankId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Code")
@@ -853,37 +850,33 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                     b.Property<string>("LastModifiedByUserId")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("MeansPaymentCode")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("MeansPaymentId")
+                    b.Property<Guid?>("MeansPaymentId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime?>("ModifyDate")
                         .HasColumnType("datetime2");
 
                     b.Property<decimal?>("PorcentajeDeDescuento")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
-                    b.Property<int?>("ProductCategoryId")
-                        .HasColumnType("int");
-
-                    b.Property<Guid>("ProductCategoryId1")
+                    b.Property<Guid?>("ProductCategoryId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("PromotionCode")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal?>("ValorInteresCuotas")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BankId1");
+                    b.HasIndex("BankId");
 
                     b.HasIndex("MeansPaymentId");
 
-                    b.HasIndex("ProductCategoryId1");
+                    b.HasIndex("ProductCategoryId");
 
                     b.HasIndex("PromotionCode");
 
@@ -1194,21 +1187,18 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                 {
                     b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.Bank", "Bank")
                         .WithMany()
-                        .HasForeignKey("BankId1")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("BankId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.MethodPayment", "MeansPayment")
                         .WithMany()
                         .HasForeignKey("MeansPaymentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.ProductCategory", "ProductCategory")
                         .WithMany()
-                        .HasForeignKey("ProductCategoryId1")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ProductCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.Promotion", "Promotion")
                         .WithMany("PromotionsConfigure")

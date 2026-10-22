@@ -2,7 +2,7 @@ using System;
 using Xunit;
 using FluentAssertions;
 using MediatR;
-using StoreMovie.Api.Application.ApplicationConfiguration.BankConfiguration.Queries.GetAll;
+using StoreMovie.Api.Application.Areas.ConfigurationApplication.BankConfiguration.Queries.GetAll;
 using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
 using StoreMovie.Api.Application.Common.EntitiesDto.GenericDto;
 

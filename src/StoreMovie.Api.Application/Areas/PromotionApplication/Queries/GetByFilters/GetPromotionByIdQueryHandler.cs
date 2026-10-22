@@ -2,10 +2,13 @@
 
 using System.Threading;
 using AutoMapper;
+using AutoMapper.QueryableExtensions;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Application.Common.EntitiesDto.PromotionsDto;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;
+using StoreMovie.Api.Domain.Entities.Configuration;
 
 public sealed class GetPromotionByIdQueryHandler : IRequestHandler<GetPromotionByIdQuery, PromotionDto>
 {
@@ -20,13 +23,12 @@ public sealed class GetPromotionByIdQueryHandler : IRequestHandler<GetPromotionB
 
     public async Task<PromotionDto> Handle(GetPromotionByIdQuery request, CancellationToken cancellationToken)
     {
-        var entity = await context.Promotions
-               .FindAsync(new object[] { request.Id }, cancellationToken);
-        if (Equals(entity, null))
-        {
-            throw new NotFoundException($"Error Get By Id Product: {nameof(PromotionDto)}, {request.Id}");
-        }
-        var entityDto = mapper.Map<PromotionDto>(entity);
-        return entityDto;
+        var entityDto = await context.Promotions
+               .AsNoTracking()
+               .Where(p => p.Id == request.Id)
+               .ProjectTo<PromotionDto>(mapper.ConfigurationProvider)
+               .SingleOrDefaultAsync(cancellationToken);
+
+        return entityDto ?? throw new NotFoundException(nameof(Promotion), request.Id);
     }
 }

@@ -1,11 +1,8 @@
-using AutoMapper;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
 using FluentAssertions;
-using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.CreateBank;
-using StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
+using StoreMovie.Api.Application.Areas.ConfigurationApplication.BankConfiguration.Commands.CreateBank;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Entities.Configuration;
 
@@ -14,16 +11,12 @@ namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Co
 public class CreateBankCommandHandlerTests
 {
     private readonly Mock<IApplicationDbContext> _mockContext;
-    private readonly Mock<IMapper> _mockMapper;
-    private readonly Mock<ILogger<CreateBankCommandHandler>> _mockLogger;
     private readonly CreateBankCommandHandler _handler;
 
     public CreateBankCommandHandlerTests()
     {
         _mockContext = new Mock<IApplicationDbContext>();
-        _mockMapper = new Mock<IMapper>();
-        _mockLogger = new Mock<ILogger<CreateBankCommandHandler>>();
-        _handler = new CreateBankCommandHandler(_mockContext.Object, _mockMapper.Object, _mockLogger.Object);
+        _handler = new CreateBankCommandHandler(_mockContext.Object);
     }
 
     private static Mock<DbSet<T>> CreateMockDbSet<T>(List<T> list) where T : class
@@ -39,7 +32,7 @@ public class CreateBankCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_ShouldReturnCreatedEntityId_WhenCreationSucceeds()
+    public async Task Handle_ShouldAddBankWithCommandValues_AndSave()
     {
         var command = new CreateBankCommand { Code = "B1", Description = "D", Active = true };
         var banks = new List<Bank>();
@@ -47,54 +40,33 @@ public class CreateBankCommandHandlerTests
         _mockContext.SetupGet(c => c.Banks).Returns(mockSet.Object);
         _mockContext.Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>())).ReturnsAsync(1);
 
-        Bank created = null;
-        _mockMapper.Setup(m => m.Map<Bank>(It.IsAny<BankDto>()))
-            .Returns<BankDto>(dto =>
-            {
-                var b = new Bank { Code = dto.Code, Description = dto.Description, Active = dto.Active };
-                var p = typeof(Bank).GetProperty("Id");
-                p?.SetValue(b, Guid.NewGuid());
-                created = b;
-                return b;
-            });
+        await _handler.Handle(command, CancellationToken.None);
 
-        var result = await _handler.Handle(command, CancellationToken.None);
-
-        result.Should().NotBe(Guid.Empty);
-        created.Should().NotBeNull();
-        banks.Should().Contain(created);
-        _mockContext.Verify(c => c.Banks.Add(It.IsAny<Bank>()), Times.Once);
+        banks.Should().ContainSingle();
+        banks[0].Code.Should().Be("B1");
+        banks[0].Description.Should().Be("D");
+        banks[0].Active.Should().BeTrue();
         _mockContext.Verify(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
-    public async Task Handle_ShouldReturnEmptyGuid_WhenMapperThrowsException_AndLogsError()
+    public async Task Handle_ShouldPropagateException_WhenSaveFails()
     {
         var command = new CreateBankCommand { Code = "B1", Description = "D", Active = true };
-        var banks = new List<Bank>();
-        var mockSet = CreateMockDbSet(banks);
+        var mockSet = CreateMockDbSet(new List<Bank>());
         _mockContext.SetupGet(c => c.Banks).Returns(mockSet.Object);
+        _mockContext.Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new DbUpdateException("save fail"));
 
-        _mockMapper.Setup(m => m.Map<Bank>(It.IsAny<BankDto>())).Throws(new InvalidOperationException("map fail"));
+        Func<Task> act = () => _handler.Handle(command, CancellationToken.None);
 
-        var result = await _handler.Handle(command, CancellationToken.None);
-
-        result.Should().Be(Guid.Empty);
-        _mockContext.Verify(c => c.SaveChangesAsync(It.IsAny<CancellationToken>()), Times.Never);
-        _mockLogger.Verify(
-            x => x.Log(
-                It.IsAny<Microsoft.Extensions.Logging.LogLevel>(),
-                It.IsAny<Microsoft.Extensions.Logging.EventId>(),
-                It.IsAny<object>(),
-                It.IsAny<Exception>(),
-                It.IsAny<Func<object, Exception, string>>()),
-            Times.AtLeastOnce);
+        await act.Should().ThrowAsync<DbUpdateException>();
     }
 
     [Fact]
-    public void Constructor_ShouldThrowArgumentNullException_WhenDependenciesAreNull()
+    public void Constructor_ShouldThrowArgumentNullException_WhenContextIsNull()
     {
-        Action act = () => new CreateBankCommandHandler(null!, null!, null!);
+        Action act = () => new CreateBankCommandHandler(null!);
         act.Should().Throw<ArgumentNullException>();
     }
 }

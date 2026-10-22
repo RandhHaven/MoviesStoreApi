@@ -35,10 +35,10 @@ public class ApplicationDbContext : ApiAuthorizationDbContext<ApplicationUser>, 
     public DbSet<PromotionConfigure> PromotionConfigures => Set<PromotionConfigure>();
     public DbSet<MethodPayment> MethodPayments => Set<MethodPayment>();
     public DbSet<Bank> Banks => Set<Bank>();
-    public DbSet<ProductCategory> ProductCategorys => Set<ProductCategory>();
+    public DbSet<ProductCategory> ProductCategories => Set<ProductCategory>();
     public DbSet<Province> Provinces => Set<Province>();
     public DbSet<Country> Countries => Set<Country>();
-    public DbSet<Locality> Localitys => Set<Locality>();
+    public DbSet<Locality> Localities => Set<Locality>();
     public DbSet<User> DbUsers => Set<User>();
     public DbSet<Content> Contents => Set<Content>();
     public DbSet<Movie> Movies => Set<Movie>();

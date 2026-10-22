@@ -13,9 +13,9 @@ public interface IApplicationDbContext
     DbSet<Province> Provinces { get; }
     DbSet<MethodPayment> MethodPayments { get; }
     DbSet<PromotionConfigure> PromotionConfigures { get; }
-    DbSet<ProductCategory> ProductCategorys { get; }
+    DbSet<ProductCategory> ProductCategories { get; }
     DbSet<Country> Countries { get; }
-    DbSet<Locality> Localitys { get; }
+    DbSet<Locality> Localities { get; }
     DbSet<User> DbUsers { get; }
     DbSet<Content> Contents { get; }
     DbSet<Movie> Movies { get; }

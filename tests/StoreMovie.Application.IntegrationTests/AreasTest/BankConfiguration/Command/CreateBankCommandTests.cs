@@ -2,7 +2,7 @@ using System;
 using MediatR;
 using Xunit;
 using FluentAssertions;
-using StoreMovie.Api.Application.Areas.ApplicationConfiguration.BankConfiguration.Commands.CreateBank;
+using StoreMovie.Api.Application.Areas.ConfigurationApplication.BankConfiguration.Commands.CreateBank;
 
 namespace StoreMovie.Application.IntegrationTests.AreasTest.BankConfiguration.Command;
 
