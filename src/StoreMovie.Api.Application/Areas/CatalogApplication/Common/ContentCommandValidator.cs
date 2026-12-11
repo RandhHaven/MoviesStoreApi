@@ -13,19 +13,22 @@ public abstract class ContentCommandValidator<T> : AbstractValidator<T> where T 
 
     private readonly IApplicationDbContext _context;
 
-    protected ContentCommandValidator(IApplicationDbContext context)
+    protected ContentCommandValidator(IApplicationDbContext context, IDateTime dateTime)
     {
         _context = context;
 
         RuleFor(v => v.Title).NotEmpty().MaximumLength(200);
         RuleFor(v => v.OriginalTitle).MaximumLength(200);
         RuleFor(v => v.Synopsis).MaximumLength(4000);
-        RuleFor(v => v.ReleaseYear).InclusiveBetween(FirstReleaseYear, DateTime.Today.Year + 5);
+        // El límite superior se calcula en cada validación, no al construir el validador.
+        RuleFor(v => v.ReleaseYear)
+            .GreaterThanOrEqualTo(FirstReleaseYear)
+            .LessThanOrEqualTo(v => dateTime.Now.Year + 5);
         RuleFor(v => v.AgeRating).IsInEnum();
         RuleFor(v => v.OriginalLanguage).MaximumLength(10);
-        RuleFor(v => v.PosterUrl).MaximumLength(1000);
-        RuleFor(v => v.BackdropUrl).MaximumLength(1000);
-        RuleFor(v => v.TrailerUrl).MaximumLength(1000);
+        RuleFor(v => v.PosterUrl).MaximumLength(1000).MustBeHttpUrl().When(v => !string.IsNullOrEmpty(v.PosterUrl));
+        RuleFor(v => v.BackdropUrl).MaximumLength(1000).MustBeHttpUrl().When(v => !string.IsNullOrEmpty(v.BackdropUrl));
+        RuleFor(v => v.TrailerUrl).MaximumLength(1000).MustBeHttpUrl().When(v => !string.IsNullOrEmpty(v.TrailerUrl));
 
         RuleFor(v => v.CountryId)
             .MustAsync(CountryExists).WithMessage("The country does not exist.")

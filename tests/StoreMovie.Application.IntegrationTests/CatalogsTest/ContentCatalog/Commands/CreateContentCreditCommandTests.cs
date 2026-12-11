@@ -14,7 +14,7 @@ public class CreateContentCreditCommandTests : CatalogTestBase
     {
         var movie = await SeedMovieAsync();
         var person = await SeedPersonAsync("Keanu Reeves");
-        var command = new CreateContentCreditCommand { ContentId = movie.Id, PersonId = person.Id, Role = CreditRole.Actor, CharacterName = "Neo", Order = 1 };
+        var command = new CreateContentCreditCommand { ContentId = movie.Id, PersonId = person.Id, Role = CreditRole.Actor, CharacterName = "Neo", Order = 3 };
 
         var id = await new CreateContentCreditCommandHandler(Context).Handle(command, CancellationToken.None);
 
@@ -23,6 +23,7 @@ public class CreateContentCreditCommandTests : CatalogTestBase
         credit.PersonId.Should().Be(person.Id);
         credit.Role.Should().Be(CreditRole.Actor);
         credit.CharacterName.Should().Be("Neo");
+        credit.Order.Should().Be(3);
     }
 
     [Fact]

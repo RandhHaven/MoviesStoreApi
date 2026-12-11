@@ -122,7 +122,11 @@ public class CreateMediaAssetCommandTests : CatalogTestBase
     [Theory]
     [InlineData("")]
     [InlineData("videos/matrix.mp4")]
-    public async Task Validator_ShouldFail_WhenUrlIsEmptyOrRelative(string url)
+    [InlineData("/videos/matrix.mp4")]
+    [InlineData("file:///videos/matrix.mp4")]
+    [InlineData("ftp://blob.example/matrix.mp4")]
+    [InlineData("javascript:alert(1)")]
+    public async Task Validator_ShouldFail_WhenUrlIsNotAbsoluteHttp(string url)
     {
         var movie = await SeedMovieAsync();
         var command = Video(contentId: movie.Id);
@@ -131,6 +135,20 @@ public class CreateMediaAssetCommandTests : CatalogTestBase
         var result = await new CreateMediaAssetCommandValidator(Context).ValidateAsync(command);
 
         result.Errors.Should().Contain(e => e.PropertyName == nameof(CreateMediaAssetCommand.Url));
+    }
+
+    [Theory]
+    [InlineData("http://blob.example/matrix.mp4")]
+    [InlineData("https://blob.example/matrix.mp4")]
+    public async Task Validator_ShouldPass_ForHttpAndHttpsUrls(string url)
+    {
+        var movie = await SeedMovieAsync();
+        var command = Video(contentId: movie.Id);
+        command.Url = url;
+
+        var result = await new CreateMediaAssetCommandValidator(Context).ValidateAsync(command);
+
+        result.IsValid.Should().BeTrue();
     }
 
     [Fact]

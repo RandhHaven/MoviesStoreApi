@@ -30,10 +30,24 @@ public class CatalogAuthorizationTests
         CatalogRequests().Where(t => !t.Name.EndsWith("Command")).Select(t => new object[] { t });
 
     [Fact]
-    public void Catalog_ShouldExposeTheExpectedNumberOfCommandsAndQueries()
+    public void Catalog_ShouldFindCommandsAndQueries()
     {
-        CatalogCommands().Should().HaveCount(22);
-        CatalogQueries().Should().HaveCount(7);
+        // Evita que los [Theory] pasen en vacío si cambia el namespace o la convención de nombres.
+        CatalogCommands().Should().NotBeEmpty();
+        CatalogQueries().Should().NotBeEmpty();
+    }
+
+    [Fact]
+    public void CatalogRequests_ShouldFollowTheNamingConvention()
+    {
+        // La clasificación comando/consulta de estos tests se basa en el nombre: un request de escritura mal
+        // nombrado se tomaría como consulta pública y pasaría sin [Authorize]. Esta regla lo detecta.
+        var allowedSuffixes = new[] { "Command", "Query", "WithPagination" };
+
+        CatalogRequests()
+            .Where(t => !allowedSuffixes.Any(suffix => t.Name.EndsWith(suffix)))
+            .Select(t => t.FullName)
+            .Should().BeEmpty("todo request del catálogo debe terminar en Command (escritura) o en Query / WithPagination (lectura)");
     }
 
     [Theory]

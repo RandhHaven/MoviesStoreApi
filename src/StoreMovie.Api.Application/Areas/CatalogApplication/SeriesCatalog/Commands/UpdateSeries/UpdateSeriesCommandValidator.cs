@@ -6,7 +6,7 @@ namespace StoreMovie.Api.Application.Areas.CatalogApplication.SeriesCatalog.Comm
 
 public sealed class UpdateSeriesCommandValidator : ContentCommandValidator<UpdateSeriesCommand>
 {
-    public UpdateSeriesCommandValidator(IApplicationDbContext context) : base(context)
+    public UpdateSeriesCommandValidator(IApplicationDbContext context, IDateTime dateTime) : base(context, dateTime)
     {
         RuleFor(v => v.EndYear)
             .GreaterThanOrEqualTo(v => v.ReleaseYear)

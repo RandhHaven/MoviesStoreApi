@@ -6,7 +6,7 @@ namespace StoreMovie.Api.Application.Areas.CatalogApplication.MovieCatalog.Comma
 
 public sealed class UpdateMovieCommandValidator : ContentCommandValidator<UpdateMovieCommand>
 {
-    public UpdateMovieCommandValidator(IApplicationDbContext context) : base(context)
+    public UpdateMovieCommandValidator(IApplicationDbContext context, IDateTime dateTime) : base(context, dateTime)
     {
         RuleFor(v => v.DurationMinutes).GreaterThan(0);
     }

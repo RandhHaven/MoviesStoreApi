@@ -49,6 +49,34 @@ public class GetMediaAssetByOwnerQueryTests : CatalogTestBase
     }
 
     [Fact]
+    public async Task Handler_ShouldReturnNothing_ToViewer_ForEpisodeOfUnpublishedSeries()
+    {
+        var series = await SeedSeriesAsync(published: false);
+        var season = await SeedSeasonAsync(series.Id, 1);
+        var episode = await SeedEpisodeAsync(season.Id, 1);
+        await SeedMediaAssetAsync(episodeId: episode.Id);
+        AsViewer();
+
+        var result = await CreateHandler().Handle(new GetMediaAssetByOwnerQuery { EpisodeId = episode.Id }, CancellationToken.None);
+
+        result.List.Should().BeEmpty("no se exponen las URLs de episodios de series sin publicar");
+    }
+
+    [Fact]
+    public async Task Handler_ShouldReturnEpisodeAssets_ToAdministrator_ForUnpublishedSeries()
+    {
+        var series = await SeedSeriesAsync(published: false);
+        var season = await SeedSeasonAsync(series.Id, 1);
+        var episode = await SeedEpisodeAsync(season.Id, 1);
+        var asset = await SeedMediaAssetAsync(episodeId: episode.Id);
+        AsAdministrator();
+
+        var result = await CreateHandler().Handle(new GetMediaAssetByOwnerQuery { EpisodeId = episode.Id }, CancellationToken.None);
+
+        result.List.Select(a => a.Id).Should().Equal(asset.Id);
+    }
+
+    [Fact]
     public async Task Handler_ShouldReturnAllAssetsSortedByType_ToAdministrator()
     {
         var movie = await SeedMovieAsync(published: false);

@@ -78,4 +78,17 @@ public class CreateEpisodeCommandTests : CatalogTestBase
             nameof(CreateEpisodeCommand.DurationMinutes)
         });
     }
+
+    [Fact]
+    public async Task Validator_ShouldFail_WhenThumbnailUrlIsNotHttp()
+    {
+        var series = await SeedSeriesAsync();
+        var season = await SeedSeasonAsync(series.Id, 1);
+        var command = Command(season.Id);
+        command.ThumbnailUrl = "javascript:alert(1)";
+
+        var result = await new CreateEpisodeCommandValidator(Context).ValidateAsync(command);
+
+        result.Errors.Should().Contain(e => e.PropertyName == nameof(CreateEpisodeCommand.ThumbnailUrl));
+    }
 }

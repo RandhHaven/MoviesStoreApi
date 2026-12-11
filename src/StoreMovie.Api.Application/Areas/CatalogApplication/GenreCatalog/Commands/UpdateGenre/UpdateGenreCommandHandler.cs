@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using MediatR;
+using StoreMovie.Api.Application.Areas.CatalogApplication.GenreCatalog.Common;
 using StoreMovie.Api.Application.Areas.CatalogApplication.GenreCatalog.Dto;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;
@@ -27,11 +28,11 @@ public sealed class UpdateGenreCommandHandler : IRequestHandler<UpdateGenreComma
             throw new NotFoundException(nameof(Genre), request.Id);
         }
 
-        entity.Name = request.Name;
+        entity.Name = GenreNameRules.Normalize(request.Name);
         entity.Description = request.Description;
         entity.Active = request.Active;
 
-        await _context.SaveChangesAsync(cancellationToken);
+        await GenreNameRules.SaveChangesAsync(_context, entity.Name, entity.Id, cancellationToken);
 
         return _mapper.Map<GenreDto>(entity);
     }

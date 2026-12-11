@@ -27,6 +27,45 @@ public class UpdateGenreCommandHandlerTests : CatalogTestBase
     }
 
     [Fact]
+    public async Task Handle_ShouldStoreTheNameWithoutSurroundingSpaces()
+    {
+        var genre = await SeedGenreAsync("Sci-Fi");
+
+        var dto = await new UpdateGenreCommandHandler(Context, Mapper).Handle(new UpdateGenreCommand { Id = genre.Id, Name = " Ciencia ficcion ", Active = true }, CancellationToken.None);
+
+        dto.Name.Should().Be("Ciencia ficcion");
+        (await CreateContext().Genres.SingleAsync(g => g.Id == genre.Id)).Name.Should().Be("Ciencia ficcion");
+    }
+
+    [Fact]
+    public async Task Handle_ShouldReturnValidationError_WhenAConcurrentRequestTookTheName()
+    {
+        await SeedGenreAsync("Drama");
+        var genre = await SeedGenreAsync("Comedia");
+        var indexViolation = GenreNameUniqueIndexViolation();
+        var context = ContextWhoseSaveFails(indexViolation);
+
+        Func<Task> act = () => new UpdateGenreCommandHandler(context.Object, Mapper).Handle(new UpdateGenreCommand { Id = genre.Id, Name = "drama", Active = true }, CancellationToken.None);
+
+        var thrown = (await act.Should().ThrowAsync<ValidationException>()).Which;
+        thrown.Errors.Should().ContainKey("Name");
+        thrown.InnerException.Should().BeSameAs(indexViolation);
+    }
+
+    [Fact]
+    public async Task Handle_ShouldRethrow_WhenTheSaveFailsForAnotherReason_EvenIfTheNameIsTaken()
+    {
+        await SeedGenreAsync("Drama");
+        var genre = await SeedGenreAsync("Comedia");
+        var otherFailure = new DbUpdateException("Concurrency conflict.", new Exception("Database operation expected to affect 1 row(s) but actually affected 0 row(s)."));
+        var context = ContextWhoseSaveFails(otherFailure);
+
+        Func<Task> act = () => new UpdateGenreCommandHandler(context.Object, Mapper).Handle(new UpdateGenreCommand { Id = genre.Id, Name = "drama", Active = true }, CancellationToken.None);
+
+        (await act.Should().ThrowAsync<DbUpdateException>()).Which.Should().BeSameAs(otherFailure);
+    }
+
+    [Fact]
     public async Task Handle_ShouldThrowNotFoundException_WhenGenreDoesNotExist()
     {
         var handler = new UpdateGenreCommandHandler(Context, Mapper);

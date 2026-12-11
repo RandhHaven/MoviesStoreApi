@@ -3,6 +3,7 @@ using Duende.IdentityServer.EntityFramework.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Moq;
+using StoreMovie.Api.Application.Areas.CatalogApplication.GenreCatalog.Common;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Application.Common.Mappings;
 using StoreMovie.Api.Application.Common.Security;
@@ -16,14 +17,22 @@ namespace StoreMovie.Application.IntegrationTests.CatalogsTest.Common;
 /// Base de los tests del catálogo: un ApplicationDbContext real sobre EF InMemory (una base por test),
 /// el AutoMapper real del proyecto y mocks para el usuario actual, Identity y el reloj.
 /// Los mocks de DbSet no soportan consultas async (AnyAsync, ToListAsync, ProjectTo), por eso se usa InMemory.
-/// InMemory no aplica unique indexes, check constraints ni cascadas de base: eso lo cubren los validadores
-/// y las pruebas contra SQL Server.
+/// Límites de InMemory frente a SQL Server, que estos tests NO cubren:
+/// - No aplica unique indexes, check constraints ni borrados en cascada de la base. La unicidad la prueban
+///   los validadores; las cascadas (Content → Seasons → Episodes) y el ClientCascade de MediaAsset solo se
+///   verificaron a mano contra SQL Server, no hay tests automáticos.
+/// - Compara textos distinguiendo mayúsculas (== y Contains), mientras SQL Server con collation CI no.
+///   Por eso los validadores de unicidad normalizan con ToLower, y las búsquedas usan textos exactos.
+/// - La conversión de la violación de IX_Genres_Name en error de validación se prueba simulando la excepción
+///   que produce SQL Server; ni esa conversión ni la consulta Trim/ToLower traducida a SQL se ejecutan
+///   contra el índice real.
 /// </summary>
 public abstract class CatalogTestBase : IDisposable
 {
     protected static readonly DateTime Now = new DateTime(2026, 10, 24, 10, 0, 0);
 
     private readonly string _databaseName = $"CatalogTests-{Guid.NewGuid()}";
+    private readonly List<ApplicationDbContext> _contexts = new List<ApplicationDbContext>();
 
     protected Mock<ICurrentUserService> CurrentUserService { get; } = new Mock<ICurrentUserService>();
     protected Mock<IIdentityService> IdentityService { get; } = new Mock<IIdentityService>();
@@ -48,12 +57,15 @@ public abstract class CatalogTestBase : IDisposable
             .UseInMemoryDatabase(_databaseName)
             .Options;
 
-        return new ApplicationDbContext(
+        var context = new ApplicationDbContext(
             options,
             Options.Create(new OperationalStoreOptions()),
             CurrentUserService.Object,
             Mock.Of<IDomainEventService>(),
             Clock.Object);
+
+        _contexts.Add(context);
+        return context;
     }
 
     protected void AsAnonymous()
@@ -165,10 +177,34 @@ public abstract class CatalogTestBase : IDisposable
         return entity;
     }
 
+    /// <summary>
+    /// Excepción con la forma que produce EF Core sobre SQL Server al violar el índice único de nombres de género.
+    /// </summary>
+    protected static DbUpdateException GenreNameUniqueIndexViolation() => new DbUpdateException(
+        "An error occurred while saving the entity changes. See the inner exception for details.",
+        new Exception($"Cannot insert duplicate key row in object 'dbo.Genres' with unique index '{GenreNameRules.UniqueIndexName}'. The duplicate key value is (drama)."));
+
+    /// <summary>
+    /// Contexto que lee los géneros reales de la base InMemory pero cuyo guardado falla con la excepción indicada,
+    /// para simular un error de la base entre la validación y el guardado.
+    /// </summary>
+    protected Mock<IApplicationDbContext> ContextWhoseSaveFails(DbUpdateException failure)
+    {
+        var context = new Mock<IApplicationDbContext>();
+        context.SetupGet(c => c.Genres).Returns(Context.Genres);
+        context.Setup(c => c.SaveChangesAsync(It.IsAny<CancellationToken>())).ThrowsAsync(failure);
+        return context;
+    }
+
     public void Dispose()
     {
         Context.Database.EnsureDeleted();
-        Context.Dispose();
+
+        foreach (var context in _contexts)
+        {
+            context.Dispose();
+        }
+
         GC.SuppressFinalize(this);
     }
 }

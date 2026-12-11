@@ -22,7 +22,7 @@ public class CreateSeriesCommandValidatorTests : CatalogTestBase
     [InlineData(false, null)]
     public async Task Validate_ShouldPass_ForConsistentDates(bool ongoing, int? endYear)
     {
-        var result = await new CreateSeriesCommandValidator(Context).ValidateAsync(Command(ongoing, endYear));
+        var result = await new CreateSeriesCommandValidator(Context, Clock.Object).ValidateAsync(Command(ongoing, endYear));
 
         result.IsValid.Should().BeTrue();
     }
@@ -30,7 +30,7 @@ public class CreateSeriesCommandValidatorTests : CatalogTestBase
     [Fact]
     public async Task Validate_ShouldFail_WhenOngoingSeriesHasEndYear()
     {
-        var result = await new CreateSeriesCommandValidator(Context).ValidateAsync(Command(ongoing: true, endYear: 2020));
+        var result = await new CreateSeriesCommandValidator(Context, Clock.Object).ValidateAsync(Command(ongoing: true, endYear: 2020));
 
         result.Errors.Should().Contain(e => e.ErrorMessage == "An ongoing series cannot have an end year.");
     }
@@ -38,7 +38,7 @@ public class CreateSeriesCommandValidatorTests : CatalogTestBase
     [Fact]
     public async Task Validate_ShouldFail_WhenEndYearIsBeforeReleaseYear()
     {
-        var result = await new CreateSeriesCommandValidator(Context).ValidateAsync(Command(ongoing: false, endYear: 2016));
+        var result = await new CreateSeriesCommandValidator(Context, Clock.Object).ValidateAsync(Command(ongoing: false, endYear: 2016));
 
         result.Errors.Should().Contain(e => e.PropertyName == nameof(CreateSeriesCommand.EndYear));
     }

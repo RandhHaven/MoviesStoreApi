@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using StoreMovie.Api.Application.Areas.CatalogApplication.GenreCatalog.Common;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Entities.Catalog;
 
@@ -17,13 +18,13 @@ public sealed class CreateGenreCommandHandler : IRequestHandler<CreateGenreComma
     {
         var entity = new Genre
         {
-            Name = request.Name,
+            Name = GenreNameRules.Normalize(request.Name),
             Description = request.Description,
             Active = request.Active
         };
 
         _context.Genres.Add(entity);
-        await _context.SaveChangesAsync(cancellationToken);
+        await GenreNameRules.SaveChangesAsync(_context, entity.Name, entity.Id, cancellationToken);
 
         return entity.Id;
     }

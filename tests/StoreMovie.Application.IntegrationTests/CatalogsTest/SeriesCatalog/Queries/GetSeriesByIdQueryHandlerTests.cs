@@ -43,6 +43,31 @@ public class GetSeriesByIdQueryHandlerTests : CatalogTestBase
     }
 
     [Fact]
+    public async Task Handle_ShouldHideUnpublishedSeries_FromViewer()
+    {
+        var series = await SeedSeriesAsync(published: false);
+        AsViewer();
+
+        Func<Task> act = () => CreateHandler().Handle(new GetSeriesByIdQuery { Id = series.Id }, CancellationToken.None);
+
+        await act.Should().ThrowAsync<NotFoundException>();
+    }
+
+    [Fact]
+    public async Task Handle_ShouldReturnCreditsInOrder()
+    {
+        var series = await SeedSeriesAsync(published: true);
+        var creator = await SeedPersonAsync("Baran bo Odar");
+        var actor = await SeedPersonAsync("Louis Hofmann");
+        await SeedCreditAsync(series.Id, creator.Id, CreditRole.Director, order: 2);
+        await SeedCreditAsync(series.Id, actor.Id, CreditRole.Actor, order: 1);
+
+        var dto = await CreateHandler().Handle(new GetSeriesByIdQuery { Id = series.Id }, CancellationToken.None);
+
+        dto.Credits.Select(c => c.PersonFullName).Should().Equal("Louis Hofmann", "Baran bo Odar");
+    }
+
+    [Fact]
     public async Task Handle_ShouldReturnUnpublishedSeries_ToAdministrator()
     {
         var series = await SeedSeriesAsync(published: false);

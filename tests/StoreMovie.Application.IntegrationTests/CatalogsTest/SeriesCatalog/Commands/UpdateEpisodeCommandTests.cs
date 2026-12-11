@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Application.Areas.CatalogApplication.SeriesCatalog.Commands.UpdateEpisode;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Application.IntegrationTests.CatalogsTest.Common;
@@ -22,6 +23,11 @@ public class UpdateEpisodeCommandTests : CatalogTestBase
         dto.DurationMinutes.Should().Be(52);
         dto.ThumbnailUrl.Should().Be("https://blob.example/e1.jpg");
         dto.SeasonId.Should().Be(season.Id);
+        // El DTO sale de la entidad en memoria: se relee de la base para confirmar que se guardó.
+        var stored = await CreateContext().Episodes.SingleAsync(e => e.Id == episode.Id);
+        stored.Title.Should().Be("Secrets");
+        stored.DurationMinutes.Should().Be(52);
+        stored.ThumbnailUrl.Should().Be("https://blob.example/e1.jpg");
     }
 
     [Fact]

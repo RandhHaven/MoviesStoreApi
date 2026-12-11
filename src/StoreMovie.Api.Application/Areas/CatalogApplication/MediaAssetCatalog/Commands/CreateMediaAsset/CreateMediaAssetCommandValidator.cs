@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using StoreMovie.Api.Application.Areas.CatalogApplication.Common;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Enums;
 
@@ -41,7 +42,7 @@ public sealed class CreateMediaAssetCommandValidator : AbstractValidator<CreateM
 
         RuleFor(v => v.Url)
             .NotEmpty().MaximumLength(1000)
-            .Must(url => Uri.TryCreate(url, UriKind.Absolute, out _)).WithMessage("The URL must be absolute.");
+            .MustBeHttpUrl();
 
         RuleFor(v => v.DurationSeconds).GreaterThan(0).When(v => v.DurationSeconds.HasValue);
         RuleFor(v => v.SizeBytes).GreaterThan(0).When(v => v.SizeBytes.HasValue);

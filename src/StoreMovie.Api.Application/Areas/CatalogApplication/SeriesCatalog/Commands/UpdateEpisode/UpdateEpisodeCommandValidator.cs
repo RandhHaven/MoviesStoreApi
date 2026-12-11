@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using StoreMovie.Api.Application.Areas.CatalogApplication.Common;
 using StoreMovie.Api.Application.Common.Interfaces;
 
 namespace StoreMovie.Api.Application.Areas.CatalogApplication.SeriesCatalog.Commands.UpdateEpisode;
@@ -19,7 +20,7 @@ public sealed class UpdateEpisodeCommandValidator : AbstractValidator<UpdateEpis
         RuleFor(v => v.Title).NotEmpty().MaximumLength(200);
         RuleFor(v => v.Synopsis).MaximumLength(4000);
         RuleFor(v => v.DurationMinutes).GreaterThan(0);
-        RuleFor(v => v.ThumbnailUrl).MaximumLength(1000);
+        RuleFor(v => v.ThumbnailUrl).MaximumLength(1000).MustBeHttpUrl().When(v => !string.IsNullOrEmpty(v.ThumbnailUrl));
     }
 
     private async Task<bool> BeUniqueNumber(UpdateEpisodeCommand command, int number, CancellationToken cancellationToken)
