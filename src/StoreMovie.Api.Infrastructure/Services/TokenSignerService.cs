@@ -33,6 +33,8 @@ internal class TokenSignerService : ITokenSignerService
         claims.Add(new Claim(ClaimTypes.NameIdentifier, user.UserId));
         claims.Add(new Claim(ClaimTypes.Email, user.Email));
         claims.Add(new Claim(ClaimTypes.Name, user.UserName ?? String.Empty));
+        // Los clientes usan los roles para mostrar u ocultar opciones; la API los vuelve a comprobar en cada comando.
+        claims.AddRange(user.Roles.Select(role => new Claim(ClaimTypes.Role, role)));
 
         var securityTokenDescriptor = new SecurityTokenDescriptor
         {

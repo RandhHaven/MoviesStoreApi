@@ -1,4 +1,4 @@
-using StoreMovie.Api.Infrastructure.Identity;
+﻿using StoreMovie.Api.Infrastructure.Identity;
 using StoreMovie.Api.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +33,8 @@ public class Program
                     roleManager,
                     configuration["Seed:Administrator:Email"],
                     configuration["Seed:Administrator:Password"]);
+
+                await ApplicationDbContextSeed.AssignConsumerRoleToUsersWithoutRoleAsync(context, userManager);
             }
             catch (Exception ex)
             {

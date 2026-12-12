@@ -49,6 +49,9 @@ public static class DependencyInjection
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
 
+        // Caché del estado de las cuentas que se valida en cada petición autenticada.
+        services.AddMemoryCache();
+
         services.AddTransient<IDateTime, DateTimeService>();
         services.AddTransient<IIdentityService, IdentityService>();
         services.AddTransient<ITokenSignerService, TokenSignerService>();
@@ -75,6 +78,10 @@ public static class DependencyInjection
                 ValidAudience = configuration["AppSettings:Jwt:Audience"],
                 ValidateIssuerSigningKey = true,
                 IssuerSigningKey = symmetricSecurityKey
+            };
+            options.Events = new JwtBearerEvents
+            {
+                OnTokenValidated = AccountStatusValidation.OnTokenValidated
             };
         });
 

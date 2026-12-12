@@ -3,20 +3,24 @@
 using StoreMovie.Api.Application.Common.Security;
 using StoreMovie.Api.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 public static class ApplicationDbContextSeed
 {
+    private static readonly string[] DefaultRoles = { Roles.Administrator, Roles.Consumer };
+
     /// <summary>
-    /// Crea el rol de administrador y, si se configuraron credenciales, el usuario administrador.
-    /// Sin email o contraseña solo se crea el rol: el usuario no se genera con valores por defecto.
+    /// Crea los roles de administrador y consumidor y, si se configuraron credenciales, el usuario administrador.
+    /// Sin email o contraseña solo se crean los roles: el usuario no se genera con valores por defecto.
     /// </summary>
     public static async Task SeedDefaultUserAsync(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, string? email, string? password)
     {
-        var administratorRole = new IdentityRole(Roles.Administrator);
-
-        if (roleManager.Roles.All(r => r.Name != administratorRole.Name))
+        foreach (var roleName in DefaultRoles)
         {
-            await roleManager.CreateAsync(administratorRole);
+            if (roleManager.Roles.All(r => r.Name != roleName))
+            {
+                await roleManager.CreateAsync(new IdentityRole(roleName));
+            }
         }
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
@@ -36,6 +40,27 @@ public static class ApplicationDbContextSeed
             }
 
             await userManager.AddToRolesAsync(administrator, new[] { Roles.Administrator });
+        }
+    }
+
+    /// <summary>
+    /// Las cuentas creadas antes de existir el rol de consumidor no tienen rol: se les asigna Consumer.
+    /// Después de la primera ejecución no encuentra cuentas y no hace nada.
+    /// </summary>
+    public static async Task AssignConsumerRoleToUsersWithoutRoleAsync(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    {
+        var usersWithoutRole = await context.Users
+            .Where(u => !context.UserRoles.Any(ur => ur.UserId == u.Id))
+            .ToListAsync();
+
+        foreach (var user in usersWithoutRole)
+        {
+            var result = await userManager.AddToRoleAsync(user, Roles.Consumer);
+            if (!result.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    $"The consumer role could not be assigned to {user.Email}: {string.Join(", ", result.Errors.Select(e => e.Description))}");
+            }
         }
     }
 }
