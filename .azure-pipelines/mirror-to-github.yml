@@ -1,0 +1,54 @@
+# Replica la rama main de Azure Repos en GitHub (RandhHaven/MoviesStoreApi).
+# Se ejecuta con cada push a main en Azure Repos.
+#
+# Requiere una variable secreta GITHUB_PAT definida en el pipeline
+# (token de GitHub con permiso "Contents: Read and write" sobre el repositorio).
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  GitHubRepository: 'github.com/RandhHaven/MoviesStoreApi.git'
+  TargetBranch: 'main'
+
+steps:
+  - checkout: self
+    fetchDepth: 0          # GitHub rechaza pushes desde clones superficiales
+    persistCredentials: false
+    clean: true
+
+  - bash: |
+      set -euo pipefail
+
+      if [ -z "${GITHUB_PAT:-}" ]; then
+        echo "##vso[task.logissue type=error]Falta la variable secreta GITHUB_PAT en el pipeline."
+        exit 1
+      fi
+
+      auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_PAT" | base64 -w0)"
+      github_url="https://$(GitHubRepository)"
+      source_commit="$(Build.SourceVersion)"
+
+      git_github() {
+        git -c "http.https://github.com/.extraheader=${auth_header}" "$@"
+      }
+
+      # Si GitHub ya tiene este commit (por ejemplo, porque el push local fue a ambos remotos), no hay nada que hacer.
+      if git_github fetch --quiet "$github_url" "$(TargetBranch)" 2>/dev/null \
+         && git merge-base --is-ancestor "$source_commit" FETCH_HEAD; then
+        echo "GitHub ya contiene ${source_commit}. Nada que replicar."
+        exit 0
+      fi
+
+      echo "Replicando ${source_commit} en ${github_url} ($(TargetBranch))"
+      git_github push "$github_url" "${source_commit}:refs/heads/$(TargetBranch)"
+    displayName: 'Push a GitHub'
+    env:
+      GITHUB_PAT: $(GITHUB_PAT)
