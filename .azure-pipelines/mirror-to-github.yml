@@ -1,8 +1,9 @@
 # Replica la rama main de Azure Repos en GitHub (RandhHaven/MoviesStoreApi).
 # Se ejecuta con cada push a main en Azure Repos.
 #
+# Corre en un agente self-hosted de Windows del pool "Default" (requiere Git en el PATH del sistema).
 # Requiere una variable secreta GITHUB_PAT definida en el pipeline
-# (token de GitHub con permiso "Contents: Read and write" sobre el repositorio).
+# (token de GitHub con permisos "Contents" y "Workflows" en "Read and write" sobre el repositorio).
 
 trigger:
   branches:
@@ -12,7 +13,7 @@ trigger:
 pr: none
 
 pool:
-  vmImage: ubuntu-latest
+  name: Default
 
 variables:
   GitHubRepository: 'github.com/RandhHaven/MoviesStoreApi.git'
@@ -24,31 +25,37 @@ steps:
     persistCredentials: false
     clean: true
 
-  - bash: |
-      set -euo pipefail
+  - powershell: |
+      $ErrorActionPreference = 'Continue'
 
-      if [ -z "${GITHUB_PAT:-}" ]; then
-        echo "##vso[task.logissue type=error]Falta la variable secreta GITHUB_PAT en el pipeline."
+      if ([string]::IsNullOrEmpty($env:GITHUB_PAT)) {
+        Write-Host "##vso[task.logissue type=error]Falta la variable secreta GITHUB_PAT en el pipeline."
         exit 1
-      fi
-
-      auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GITHUB_PAT" | base64 -w0)"
-      github_url="https://$(GitHubRepository)"
-      source_commit="$(Build.SourceVersion)"
-
-      git_github() {
-        git -c "http.https://github.com/.extraheader=${auth_header}" "$@"
       }
 
-      # Si GitHub ya tiene este commit (por ejemplo, porque el push local fue a ambos remotos), no hay nada que hacer.
-      if git_github fetch --quiet "$github_url" "$(TargetBranch)" 2>/dev/null \
-         && git merge-base --is-ancestor "$source_commit" FETCH_HEAD; then
-        echo "GitHub ya contiene ${source_commit}. Nada que replicar."
-        exit 0
-      fi
+      $credentials = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$($env:GITHUB_PAT)"))
+      $authConfig = "http.https://github.com/.extraheader=AUTHORIZATION: basic $credentials"
+      $githubUrl = 'https://$(GitHubRepository)'
+      $targetBranch = '$(TargetBranch)'
+      $sourceCommit = '$(Build.SourceVersion)'
 
-      echo "Replicando ${source_commit} en ${github_url} ($(TargetBranch))"
-      git_github push "$github_url" "${source_commit}:refs/heads/$(TargetBranch)"
+      # Si GitHub ya tiene este commit (por ejemplo, porque el push local fue a ambos remotos), no hay nada que hacer.
+      git -c $authConfig fetch --quiet $githubUrl $targetBranch
+      if ($LASTEXITCODE -eq 0) {
+        git merge-base --is-ancestor $sourceCommit FETCH_HEAD
+        if ($LASTEXITCODE -eq 0) {
+          Write-Host "GitHub ya contiene $sourceCommit. Nada que replicar."
+          exit 0
+        }
+      }
+
+      Write-Host "Replicando $sourceCommit en $githubUrl ($targetBranch)"
+      git -c $authConfig push $githubUrl "$($sourceCommit):refs/heads/$targetBranch"
+      if ($LASTEXITCODE -ne 0) {
+        Write-Host "##vso[task.logissue type=error]No se pudo hacer push a GitHub."
+        exit $LASTEXITCODE
+      }
+      exit 0
     displayName: 'Push a GitHub'
     env:
       GITHUB_PAT: $(GITHUB_PAT)
