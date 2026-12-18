@@ -10,6 +10,7 @@ Guía de creación y configuración del pipeline `.azure-pipelines/mirror-to-git
 | Archivo del pipeline | `.azure-pipelines/mirror-to-github.yml` |
 | Pool / agente | `Default` / `RAND-DESK-HP` (Windows, self-hosted) |
 | Fecha de puesta en marcha | 17/12/2026 |
+| Otros repositorios con doble push | MoviesStoreWeb y MoviesStoreMobile (fuente en GitHub, copia en Azure Repos; ver sección 3) |
 
 ## 1. Objetivo y funcionamiento
 
@@ -61,6 +62,59 @@ git -C C:\Projects\MoviesStore\MoviesStoreApi push --force origin main
 ```
 
 Además, la protección de secretos de GitHub (*push protection*) bloqueó el push porque `src/StoreMovie.Api.WebUI/appsettings.json` contenía una clave de SendGrid desde el primer commit. Como la clave no se podía revocar, se reescribió la historia de `main` con `git filter-branch` para vaciar ese valor en todos los commits, y se hizo push forzado a Azure y a GitHub. Consecuencia: cambiaron los hash de todos los commits y cualquier clon anterior del repositorio debe volver a clonarse (o hacer `git fetch` + `git reset --hard origin/main`).
+
+### Doble push en MoviesStoreWeb y MoviesStoreMobile
+
+Los otros dos repositorios del producto usan el mismo mecanismo, pero en sentido inverso: su fuente principal es GitHub y Azure Repos guarda la copia. El fetch sigue viniendo de GitHub y el push va primero a GitHub y después a Azure.
+
+| Repositorio | Fuente (fetch) | Copia |
+|---|---|---|
+| MoviesStoreWeb | GitHub: RandhHaven/MoviesStoreWeb | Azure Repos: proyecto y repositorio MoviesStoreWeb |
+| MoviesStoreMobile | GitHub: RandhHaven/MoviesStoreMobile | Azure Repos: proyecto y repositorio MoviesStoreMobile |
+
+Configuración de MoviesStoreWeb:
+
+```powershell
+git -C C:\Projects\MoviesStore\MoviesStoreWeb remote set-url --add --push origin https://github.com/RandhHaven/MoviesStoreWeb.git
+git -C C:\Projects\MoviesStore\MoviesStoreWeb remote set-url --add --push origin https://dev.azure.com/MoviesStore/MoviesStoreWeb/_git/MoviesStoreWeb
+```
+
+Configuración de MoviesStoreMobile:
+
+```powershell
+git -C C:\Projects\MoviesStore\MoviesStoreMobile remote set-url --add --push origin https://github.com/RandhHaven/MoviesStoreMobile.git
+git -C C:\Projects\MoviesStore\MoviesStoreMobile remote set-url --add --push origin https://dev.azure.com/MoviesStore/MoviesStoreMobile/_git/MoviesStoreMobile
+```
+
+Resultado esperado de `git remote -v` (ejemplo de MoviesStoreWeb):
+
+```text
+origin    https://github.com/RandhHaven/MoviesStoreWeb.git (fetch)
+origin    https://github.com/RandhHaven/MoviesStoreWeb.git (push)
+origin    https://dev.azure.com/MoviesStore/MoviesStoreWeb/_git/MoviesStoreWeb (push)
+upstream  https://github.com/RandhHaven/MoviesStoreWeb.git (fetch/push)
+```
+
+MoviesStoreWeb tiene además un remoto `upstream` que apunta al mismo repositorio de GitHub; no se modificó.
+
+Sincronización inicial: en los dos casos, la rama `main` de Azure tenía una versión antigua del proyecto (de 2022) con commits que no estaban en GitHub, por lo que el primer push a Azure se rechazaba como *non-fast-forward*. Se reemplazó una única vez con un push forzado solo hacia Azure:
+
+```powershell
+git -C C:\Projects\MoviesStore\MoviesStoreWeb push --force https://dev.azure.com/MoviesStore/MoviesStoreWeb/_git/MoviesStoreWeb main
+git -C C:\Projects\MoviesStore\MoviesStoreMobile push --force https://dev.azure.com/MoviesStore/MoviesStoreMobile/_git/MoviesStoreMobile main
+```
+
+Antes del push forzado se revisó la historia de ambos repositorios en busca de secretos. MoviesStoreWeb no tiene ninguno. MoviesStoreMobile versiona un keystore de Android (`pluspetrol-top.jks`), archivos `google-services-*.json` con claves de API de Firebase y cadenas de conexión de Azure Notification Hub con permiso de escucha en `src/environments/*.ts`. Esos archivos ya estaban publicados en GitHub y en la versión antigua de Azure, por lo que el push no agregó exposición; queda pendiente evaluar si el keystore se usa para firmar alguna aplicación real y, en ese caso, quitarlo del repositorio y de su historia.
+
+Estado después de la sincronización (17/12/2026):
+
+| Repositorio | `main` en GitHub | `main` en Azure |
+|---|---|---|
+| MoviesStoreApi | `2af2c14` | `2af2c14` |
+| MoviesStoreWeb | `20784c1` | `20784c1` |
+| MoviesStoreMobile | `ffa3def` | `ffa3def` |
+
+Desde entonces basta con `git -C <carpeta del repositorio> push` para actualizar GitHub y Azure. El comando debe ejecutarse dentro del repositorio o con `-C`; desde `C:\Projects` falla con *not a git repository*. Web y Mobile no tienen pipeline de réplica: como su fuente es GitHub, uno equivalente tendría que ir en sentido GitHub → Azure (por ejemplo, con GitHub Actions).
 
 ## 4. Archivo del pipeline
 
