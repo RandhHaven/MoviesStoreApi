@@ -3,9 +3,9 @@
 | Dato | Valor |
 |---|---|
 | Producto | MoviesStoreApi, backend de una tienda de películas y series por suscripción |
-| Versión del documento | 1.7 (Fase 3 en curso) |
-| Fecha | 21/12/2026 |
-| Estado | Fases 1 y 2 y la administración de cuentas implementadas. Fase 3 aprobada; pasos 3.1 a 3.7 implementados |
+| Versión del documento | 1.8 (Fase 3 implementada) |
+| Fecha | 27/12/2026 |
+| Estado | Fases 1 y 2 y la administración de cuentas implementadas. Fase 3 implementada: pasos 3.1 a 3.8 |
 | Clientes | MoviesStoreWeb (React) y MoviesStoreMobile (Ionic/Angular) |
 
 ## 1. Objetivo y alcance
@@ -400,7 +400,7 @@ Los códigos de medio de pago y de banco se reciben como en `GetPromotionValidit
 ### 5.10 Migración y datos iniciales
 
 - **Migraciones.** Dos migraciones: `AddConsumption` (perfiles, lista, progreso y valoraciones) y `AddCommerce` (planes, suscripciones y pagos). Así cada bloque se puede revisar y revertir por separado.
-- **Precondición.** Las migraciones pendientes `RenamePluralTables` y `FixPromotionConfigureForeignKeys` tienen que estar aplicadas en StoreDB antes de estas. `Program.cs` migra al iniciar la API.
+- **Precondición.** `RenamePluralTables` y `FixPromotionConfigureForeignKeys` se aplican antes que estas. `Program.cs` migra al iniciar la API. Las dos migraciones de la Fase 3 están aplicadas en StoreDB desde el 27/12/2026.
 - **Datos iniciales.** `ApplicationDbContextSeed` crea, solo si no hay ningún plan, tres de ejemplo: `BASIC` (HD, 1 perfil), `STANDARD` (FullHD, 3 perfiles) y `PREMIUM` (UHD4K, 5 perfiles). Los precios se definen en la configuración `Seed:Plans`, como el administrador en `Seed:Administrator` (solo en `appsettings.Development.json`). Con el mismo criterio, `Seed:MethodPayments` crea cuatro medios de pago de ejemplo: `VISA`, `MASTER`, `DEBIT` y `TRANSFER`. No hay alta de medios de pago por API: en otros ambientes hay que cargarlos.
 
 ### 5.11 Tests
@@ -424,7 +424,7 @@ Cada paso termina con la compilación y los tests en verde. Ninguno incluye comm
 | 3.5 | Dominio y persistencia de comercio, planes y medios de pago (**implementado**) | Entidades, migración `20261228014720_AddCommerce`, seed de planes, CU-08, CU-14, CU-16, `MethodPaymentDto` corregido, 49 tests y prueba de punta a punta contra una base descartable |
 | 3.6 | Cotización, suscripción y pagos (**implementado**) | `IPaymentGateway` y `SimulatedPaymentGateway`, `PaymentQuoteCalculator`, CU-09 a CU-13, CU-15, seed de medios de pago, 63 tests y prueba de punta a punta contra una base descartable, con altas y renovaciones simultáneas |
 | 3.7 | Reproducción y límite de perfiles por plan (**implementado**) | CU-07, `PlaybackUIController`, RN-01 con el plan vigente, restricción de `GetMediaAssetByOwnerQuery` y `GetMovieByIdQuery`, 16 tests más y prueba de punta a punta contra una base descartable |
-| 3.8 | Verificación | Migraciones aplicadas a StoreDB y prueba de punta a punta con curl, como en la administración de cuentas |
+| 3.8 | Verificación (**implementado**) | Prueba de punta a punta con curl sobre una copia restaurada de StoreDB, migraciones y datos de ejemplo aplicados a StoreDB y comprobación de solo lectura |
 
 ## 7. Fuera de alcance y decisiones abiertas
 
