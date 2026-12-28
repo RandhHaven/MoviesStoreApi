@@ -71,11 +71,13 @@ public class GetMovieByIdQueryHandlerTests : CatalogTestBase
     }
 
     [Fact]
-    public async Task Handle_ShouldReturnOnlyActiveAssets_ToAnonymous()
+    public async Task Handle_ShouldReturnOnlyActiveTrailers_ToAnonymous()
     {
         var movie = await SeedMovieAsync(published: true);
-        var active = await SeedMediaAssetAsync(contentId: movie.Id);
-        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Subtitle, active: false);
+        var active = await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Trailer);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Trailer, active: false);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Video);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Subtitle);
 
         var dto = await CreateHandler().Handle(new GetMovieByIdQuery { Id = movie.Id }, CancellationToken.None);
 

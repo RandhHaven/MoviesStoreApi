@@ -6,6 +6,7 @@ using StoreMovie.Api.Application.Areas.CatalogApplication.Common;
 using StoreMovie.Api.Application.Areas.CatalogApplication.MediaAssetCatalog.Dto;
 using StoreMovie.Api.Application.Common.EntitiesDto.GenericDto;
 using StoreMovie.Api.Application.Common.Interfaces;
+using StoreMovie.Api.Domain.Enums;
 
 namespace StoreMovie.Api.Application.Areas.CatalogApplication.MediaAssetCatalog.Queries.GetByFilters;
 
@@ -30,10 +31,11 @@ public sealed class GetMediaAssetByOwnerQueryHandler : IRequestHandler<GetMediaA
             .AsNoTracking()
             .Where(m => m.ContentId == request.ContentId && m.EpisodeId == request.EpisodeId);
 
-        // Fuera de la administración solo se exponen los assets activos de contenido publicado.
+        // Fuera de la administración solo se exponen los tráileres activos de contenido publicado: el resto se
+        // entrega por la reproducción, que exige una suscripción vigente.
         if (!await _identityService.IsCatalogAdministratorAsync(_currentUserService))
         {
-            query = query.Where(m => m.Active
+            query = query.Where(m => m.Active && m.AssetType == MediaAssetType.Trailer
                 && ((m.Content != null && m.Content.Published)
                     || (m.Episode != null && m.Episode.Season.Series.Published)));
         }

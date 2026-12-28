@@ -27,6 +27,12 @@ public sealed class DeleteEpisodeCommandHandler : IRequestHandler<DeleteEpisodeC
             throw new NotFoundException(nameof(Episode), request.Id);
         }
 
+        // El progreso de los perfiles sobre el episodio tampoco se borra en cascada desde la base (ClientCascade).
+        var watchProgresses = await _context.WatchProgresses
+            .Where(w => w.EpisodeId == entity.Id)
+            .ToListAsync(cancellationToken);
+
+        _context.WatchProgresses.RemoveRange(watchProgresses);
         _context.Episodes.Remove(entity);
         await _context.SaveChangesAsync(cancellationToken);
 

@@ -54,6 +54,7 @@ public static class DependencyInjection
 
         services.AddTransient<IDateTime, DateTimeService>();
         services.AddTransient<IIdentityService, IdentityService>();
+        services.AddTransient<IPaymentGateway, SimulatedPaymentGateway>();
         services.AddTransient<ITokenSignerService, TokenSignerService>();
 
         var jwtSecret = configuration["AppSettings:Jwt:SecretKey"];

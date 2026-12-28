@@ -1,15 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Identity;
-using Moq;
+﻿using Moq;
 using NUnit.Framework;
 using StoreMovie.Api.Application.Areas.UserApplication.Commands.CreateUser;
 using StoreMovie.Api.Application.Common.Interfaces;
-using StoreMovie.Api.Application.Common.Models;
-
 namespace StoreMovie.Application.IntegrationTests.UserTest;
 
 [TestFixture]

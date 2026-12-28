@@ -2,8 +2,9 @@
 using StoreMovie.Api.Domain.Entities.Configuration;
 
 namespace StoreMovie.Api.Application.Common.EntitiesDto.ConfigurationDto;
-internal class MethodPaymentDto : IMapFrom<Bank>
+public sealed class MethodPaymentDto : IMapFrom<MethodPayment>
 {
-    public string Code { get; private set; }
-    public string Description { get; set; }
+    public Guid Id { get; set; }
+    public string Code { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
 }

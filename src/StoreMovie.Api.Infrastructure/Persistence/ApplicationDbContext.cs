@@ -10,7 +10,9 @@ using Microsoft.AspNetCore.ApiAuthorization.IdentityServer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using StoreMovie.Api.Domain.Entities.Catalog;
+using StoreMovie.Api.Domain.Entities.Commerce;
 using StoreMovie.Api.Domain.Entities.Configuration;
+using StoreMovie.Api.Domain.Entities.Consumption;
 using StoreMovie.Api.Domain.Entities.Users;
 
 public class ApplicationDbContext : ApiAuthorizationDbContext<ApplicationUser>, IApplicationDbContext
@@ -50,6 +52,13 @@ public class ApplicationDbContext : ApiAuthorizationDbContext<ApplicationUser>, 
     public DbSet<Person> People => Set<Person>();
     public DbSet<ContentCredit> ContentCredits => Set<ContentCredit>();
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
+    public DbSet<AccountProfile> Profiles => Set<AccountProfile>();
+    public DbSet<WatchlistItem> WatchlistItems => Set<WatchlistItem>();
+    public DbSet<WatchProgress> WatchProgresses => Set<WatchProgress>();
+    public DbSet<ContentRating> ContentRatings => Set<ContentRating>();
+    public DbSet<SubscriptionPlan> SubscriptionPlans => Set<SubscriptionPlan>();
+    public DbSet<Subscription> Subscriptions => Set<Subscription>();
+    public DbSet<Payment> Payments => Set<Payment>();
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = new CancellationToken())
     {
         foreach (var entry in ChangeTracker.Entries<AuditableEntity>())

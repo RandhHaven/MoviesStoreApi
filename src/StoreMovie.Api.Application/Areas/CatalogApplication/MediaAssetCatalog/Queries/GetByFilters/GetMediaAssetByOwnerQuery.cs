@@ -5,7 +5,7 @@ using StoreMovie.Api.Application.Common.EntitiesDto.GenericDto;
 namespace StoreMovie.Api.Application.Areas.CatalogApplication.MediaAssetCatalog.Queries.GetByFilters;
 
 /// <summary>
-/// Assets de una película (ContentId) o de un episodio (EpisodeId).
+/// Assets de una película (ContentId) o de un episodio (EpisodeId). Solo los administradores ven todos: el resto, los tráileres.
 /// </summary>
 public sealed class GetMediaAssetByOwnerQuery : IRequest<GenericObjectDto<MediaAssetDto>>
 {

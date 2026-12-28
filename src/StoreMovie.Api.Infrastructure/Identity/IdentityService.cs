@@ -53,6 +53,20 @@ public class IdentityService : IIdentityService
         return user.UserName;
     }
 
+    public async Task<IDictionary<string, string>> GetUserNamesAsync(IList<string> userIds, CancellationToken cancellationToken)
+    {
+        return await _context.Users.AsNoTracking()
+            .Where(u => userIds.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, u => u.UserName, cancellationToken);
+    }
+
+    public IQueryable<string> SearchUserIds(string search)
+    {
+        return _context.Users
+            .Where(u => u.Email.Contains(search) || u.UserName.Contains(search))
+            .Select(u => u.Id);
+    }
+
     public async Task<(Result Result, string UserId)> CreateUserAsync(string userName, string password)
     {
         var user = new ApplicationUser

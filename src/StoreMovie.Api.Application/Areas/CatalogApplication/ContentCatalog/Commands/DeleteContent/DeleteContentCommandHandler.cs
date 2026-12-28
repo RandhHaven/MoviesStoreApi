@@ -25,12 +25,17 @@ public sealed class DeleteContentCommandHandler : IRequestHandler<DeleteContentC
         }
 
         // Géneros, créditos, temporadas, episodios y assets de la película se borran en cascada
-        // desde la base. Los assets de los episodios no (ClientCascade), así que se eliminan antes.
+        // desde la base, igual que la lista, el progreso y las valoraciones de los perfiles. Los assets de los
+        // episodios y el progreso por episodio no (ClientCascade), así que se eliminan antes.
         var episodeAssets = await _context.MediaAssets
             .Where(m => m.Episode != null && m.Episode.Season.SeriesId == entity.Id)
             .ToListAsync(cancellationToken);
+        var episodeProgresses = await _context.WatchProgresses
+            .Where(w => w.EpisodeId != null && w.ContentId == entity.Id)
+            .ToListAsync(cancellationToken);
 
         _context.MediaAssets.RemoveRange(episodeAssets);
+        _context.WatchProgresses.RemoveRange(episodeProgresses);
         _context.Contents.Remove(entity);
         await _context.SaveChangesAsync(cancellationToken);
 

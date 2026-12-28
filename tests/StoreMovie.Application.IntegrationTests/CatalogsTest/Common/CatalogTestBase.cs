@@ -8,6 +8,7 @@ using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Application.Common.Mappings;
 using StoreMovie.Api.Application.Common.Security;
 using StoreMovie.Api.Domain.Entities.Catalog;
+using StoreMovie.Api.Domain.Entities.Consumption;
 using StoreMovie.Api.Domain.Enums;
 using StoreMovie.Api.Infrastructure.Persistence;
 
@@ -164,6 +165,27 @@ public abstract class CatalogTestBase : IDisposable
     protected Task<ContentCredit> SeedCreditAsync(Guid contentId, Guid personId, CreditRole role = CreditRole.Actor, int order = 1)
     {
         return SeedAsync(new ContentCredit { ContentId = contentId, PersonId = personId, Role = role, Order = order });
+    }
+
+    protected Task<AccountProfile> SeedProfileAsync(string accountId = "consumer-1", string name = "Main")
+    {
+        return SeedAsync(new AccountProfile { AccountId = accountId, Name = name });
+    }
+
+    /// <summary>
+    /// Progreso de un perfil: de la película si <paramref name="episodeId"/> es null; si no, del episodio de la serie.
+    /// </summary>
+    protected Task<WatchProgress> SeedWatchProgressAsync(Guid profileId, Guid contentId, Guid? episodeId = null)
+    {
+        return SeedAsync(new WatchProgress
+        {
+            ProfileId = profileId,
+            ContentId = contentId,
+            EpisodeId = episodeId,
+            PositionSeconds = 600,
+            DurationSeconds = 2700,
+            LastWatchedAt = Now
+        });
     }
 
     /// <summary>

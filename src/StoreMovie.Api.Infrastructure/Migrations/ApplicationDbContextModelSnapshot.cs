@@ -638,6 +638,231 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                     b.ToTable("Seasons");
                 });
 
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Commerce.Payment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AccountId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<Guid?>("BankId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("DiscountAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("DiscountPercentage")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<int>("Dues")
+                        .HasColumnType("int");
+
+                    b.Property<string>("GatewayReference")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("InterestAmount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("InterestPercentage")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
+
+                    b.Property<DateTime?>("LastDateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("MethodPaymentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("PeriodEnd")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("PeriodStart")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("PlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid?>("PromotionConfigureId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SubscriptionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Total")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BankId");
+
+                    b.HasIndex("MethodPaymentId");
+
+                    b.HasIndex("PlanId");
+
+                    b.HasIndex("PromotionConfigureId");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("SubscriptionId");
+
+                    b.HasIndex("AccountId", "DateCreated");
+
+                    b.ToTable("Payments");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Commerce.Subscription", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AccountId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("CanceledAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CurrentPeriodEnd")
+                        .IsConcurrencyToken()
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LastDateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("PlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlanId");
+
+                    b.HasIndex("AccountId", "CurrentPeriodEnd");
+
+                    b.HasIndex("AccountId", "StartDate")
+                        .IsUnique();
+
+                    b.ToTable("Subscriptions");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Commerce.SubscriptionPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Active")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("BillingPeriodMonths")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nvarchar(3)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("LastDateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MaxProfiles")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaxQuality")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid?>("ProductCategoryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("ProductCategoryId");
+
+                    b.ToTable("SubscriptionPlans");
+
+                    b.HasCheckConstraint("CK_SubscriptionPlans_BillingPeriodMonths", "[BillingPeriodMonths] IN (1, 3, 6, 12)");
+
+                    b.HasCheckConstraint("CK_SubscriptionPlans_MaxProfiles", "[MaxProfiles] BETWEEN 1 AND 5");
+
+                    b.HasCheckConstraint("CK_SubscriptionPlans_Price", "[Price] > 0");
+                });
+
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Configuration.Bank", b =>
                 {
                     b.Property<Guid>("Id")
@@ -808,6 +1033,183 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                     b.HasIndex("CountryId");
 
                     b.ToTable("Provinces");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.AccountProfile", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AccountId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AvatarUrl")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsKids")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Language")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime?>("LastDateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MaxAgeRating")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(18);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId", "Name")
+                        .IsUnique();
+
+                    b.ToTable("Profiles", (string)null);
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.ContentRating", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ContentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LastDateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("ProfileId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Review")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentId");
+
+                    b.HasIndex("ProfileId", "ContentId")
+                        .IsUnique();
+
+                    b.ToTable("ContentRatings");
+
+                    b.HasCheckConstraint("CK_ContentRatings_Score", "[Score] BETWEEN 1 AND 5");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.WatchlistItem", b =>
+                {
+                    b.Property<Guid>("ProfileId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ContentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LastDateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ProfileId", "ContentId");
+
+                    b.HasIndex("ContentId");
+
+                    b.ToTable("WatchlistItems");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.WatchProgress", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Completed")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("ContentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DurationSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("EpisodeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("LastDateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastModifiedByUserId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("LastWatchedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PositionSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ProfileId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ContentId");
+
+                    b.HasIndex("EpisodeId");
+
+                    b.HasIndex("ProfileId", "LastWatchedAt");
+
+                    b.HasIndex("ProfileId", "ContentId", "EpisodeId")
+                        .IsUnique();
+
+                    b.ToTable("WatchProgresses");
+
+                    b.HasCheckConstraint("CK_WatchProgresses_Position", "[DurationSeconds] > 0 AND [PositionSeconds] >= 0 AND [PositionSeconds] <= [DurationSeconds]");
                 });
 
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.PromotionConfigure", b =>
@@ -1182,6 +1584,79 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                     b.Navigation("Series");
                 });
 
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Commerce.Payment", b =>
+                {
+                    b.HasOne("StoreMovie.Api.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.Bank", "Bank")
+                        .WithMany()
+                        .HasForeignKey("BankId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.MethodPayment", "MethodPayment")
+                        .WithMany()
+                        .HasForeignKey("MethodPaymentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Commerce.SubscriptionPlan", "Plan")
+                        .WithMany()
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.PromotionConfigure", "PromotionConfigure")
+                        .WithMany()
+                        .HasForeignKey("PromotionConfigureId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Commerce.Subscription", "Subscription")
+                        .WithMany("Payments")
+                        .HasForeignKey("SubscriptionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Bank");
+
+                    b.Navigation("MethodPayment");
+
+                    b.Navigation("Plan");
+
+                    b.Navigation("PromotionConfigure");
+
+                    b.Navigation("Subscription");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Commerce.Subscription", b =>
+                {
+                    b.HasOne("StoreMovie.Api.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Commerce.SubscriptionPlan", "Plan")
+                        .WithMany()
+                        .HasForeignKey("PlanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Plan");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Commerce.SubscriptionPlan", b =>
+                {
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.ProductCategory", "ProductCategory")
+                        .WithMany()
+                        .HasForeignKey("ProductCategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ProductCategory");
+                });
+
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Configuration.Locality", b =>
                 {
                     b.HasOne("StoreMovie.Api.Domain.Entities.Configuration.Country", "Country")
@@ -1202,6 +1677,79 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Country");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.AccountProfile", b =>
+                {
+                    b.HasOne("StoreMovie.Api.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.ContentRating", b =>
+                {
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Catalog.Content", "Content")
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Consumption.AccountProfile", "Profile")
+                        .WithMany("Ratings")
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Content");
+
+                    b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.WatchlistItem", b =>
+                {
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Catalog.Content", "Content")
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Consumption.AccountProfile", "Profile")
+                        .WithMany("Watchlist")
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Content");
+
+                    b.Navigation("Profile");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.WatchProgress", b =>
+                {
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Catalog.Content", "Content")
+                        .WithMany()
+                        .HasForeignKey("ContentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Catalog.Episode", "Episode")
+                        .WithMany()
+                        .HasForeignKey("EpisodeId")
+                        .OnDelete(DeleteBehavior.ClientCascade);
+
+                    b.HasOne("StoreMovie.Api.Domain.Entities.Consumption.AccountProfile", "Profile")
+                        .WithMany("WatchProgresses")
+                        .HasForeignKey("ProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Content");
+
+                    b.Navigation("Episode");
+
+                    b.Navigation("Profile");
                 });
 
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.PromotionConfigure", b =>
@@ -1265,6 +1813,11 @@ namespace StoreMovie.Api.Infrastructure.Migrations
                     b.Navigation("Episodes");
                 });
 
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Commerce.Subscription", b =>
+                {
+                    b.Navigation("Payments");
+                });
+
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Configuration.Country", b =>
                 {
                     b.Navigation("Provinces");
@@ -1273,6 +1826,15 @@ namespace StoreMovie.Api.Infrastructure.Migrations
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Configuration.Promotion", b =>
                 {
                     b.Navigation("PromotionsConfigure");
+                });
+
+            modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Consumption.AccountProfile", b =>
+                {
+                    b.Navigation("Ratings");
+
+                    b.Navigation("WatchProgresses");
+
+                    b.Navigation("Watchlist");
                 });
 
             modelBuilder.Entity("StoreMovie.Api.Domain.Entities.Catalog.Series", b =>

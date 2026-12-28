@@ -1,4 +1,6 @@
-﻿using StoreMovie.Api.Infrastructure.Identity;
+﻿using StoreMovie.Api.Domain.Entities.Commerce;
+using StoreMovie.Api.Domain.Entities.Configuration;
+using StoreMovie.Api.Infrastructure.Identity;
 using StoreMovie.Api.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -35,6 +37,13 @@ public class Program
                     configuration["Seed:Administrator:Password"]);
 
                 await ApplicationDbContextSeed.AssignConsumerRoleToUsersWithoutRoleAsync(context, userManager);
+
+                await ApplicationDbContextSeed.SeedPlansAsync(context, configuration.GetSection("Seed:Plans").Get<List<SubscriptionPlan>>());
+
+                // MethodPayment.Code no tiene set público: sin esta opción el código quedaría vacío.
+                await ApplicationDbContextSeed.SeedMethodPaymentsAsync(
+                    context,
+                    configuration.GetSection("Seed:MethodPayments").Get<List<MethodPayment>>(options => options.BindNonPublicProperties = true));
             }
             catch (Exception ex)
             {

@@ -1,6 +1,8 @@
 ﻿namespace StoreMovie.Api.Infrastructure.Persistence;
 
 using StoreMovie.Api.Application.Common.Security;
+using StoreMovie.Api.Domain.Entities.Commerce;
+using StoreMovie.Api.Domain.Entities.Configuration;
 using StoreMovie.Api.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -41,6 +43,35 @@ public static class ApplicationDbContextSeed
 
             await userManager.AddToRolesAsync(administrator, new[] { Roles.Administrator });
         }
+    }
+
+    /// <summary>
+    /// Crea los planes configurados si todavía no hay ninguno. Con al menos un plan no hace nada, para no volver
+    /// a crear los que un administrador haya borrado o cambiado de código.
+    /// </summary>
+    public static async Task SeedPlansAsync(ApplicationDbContext context, IEnumerable<SubscriptionPlan>? plans)
+    {
+        if (plans is null || await context.SubscriptionPlans.AnyAsync())
+        {
+            return;
+        }
+
+        context.SubscriptionPlans.AddRange(plans);
+        await context.SaveChangesAsync();
+    }
+
+    /// <summary>
+    /// Crea los medios de pago configurados si todavía no hay ninguno, con el mismo criterio que los planes.
+    /// </summary>
+    public static async Task SeedMethodPaymentsAsync(ApplicationDbContext context, IEnumerable<MethodPayment>? methodPayments)
+    {
+        if (methodPayments is null || await context.MethodPayments.AnyAsync())
+        {
+            return;
+        }
+
+        context.MethodPayments.AddRange(methodPayments);
+        await context.SaveChangesAsync();
     }
 
     /// <summary>

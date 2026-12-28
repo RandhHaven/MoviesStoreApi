@@ -9,6 +9,17 @@ public interface IIdentityService
 {
     Task<string> GetUserNameAsync(string userId);
 
+    /// <summary>
+    /// Nombres de usuario por Id de cuenta. Omite los Id que no existen.
+    /// </summary>
+    Task<IDictionary<string, string>> GetUserNamesAsync(IList<string> userIds, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Id de las cuentas cuyo correo o nombre de usuario contiene el texto. Es una consulta sin ejecutar, para
+    /// usarla como subconsulta al filtrar datos de otras tablas por cuenta.
+    /// </summary>
+    IQueryable<string> SearchUserIds(string search);
+
     Task<bool> IsInRoleAsync(string userId, string role);
 
     Task<bool> AuthorizeAsync(string userId, string policyName);

@@ -3,7 +3,9 @@
 using Microsoft.EntityFrameworkCore;
 using StoreMovie.Api.Domain.Entities;
 using StoreMovie.Api.Domain.Entities.Catalog;
+using StoreMovie.Api.Domain.Entities.Commerce;
 using StoreMovie.Api.Domain.Entities.Configuration;
+using StoreMovie.Api.Domain.Entities.Consumption;
 using StoreMovie.Api.Domain.Entities.Users;
 
 public interface IApplicationDbContext
@@ -27,5 +29,12 @@ public interface IApplicationDbContext
     DbSet<Person> People { get; }
     DbSet<ContentCredit> ContentCredits { get; }
     DbSet<MediaAsset> MediaAssets { get; }
+    DbSet<AccountProfile> Profiles { get; }
+    DbSet<WatchlistItem> WatchlistItems { get; }
+    DbSet<WatchProgress> WatchProgresses { get; }
+    DbSet<ContentRating> ContentRatings { get; }
+    DbSet<SubscriptionPlan> SubscriptionPlans { get; }
+    DbSet<Subscription> Subscriptions { get; }
+    DbSet<Payment> Payments { get; }
     Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }

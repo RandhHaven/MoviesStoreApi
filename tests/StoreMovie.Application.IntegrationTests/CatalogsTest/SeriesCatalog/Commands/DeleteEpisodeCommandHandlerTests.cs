@@ -28,6 +28,22 @@ public class DeleteEpisodeCommandHandlerTests : CatalogTestBase
     }
 
     [Fact]
+    public async Task Handle_ShouldRemoveTheWatchProgressOfTheEpisode_KeepingOtherEpisodes()
+    {
+        var series = await SeedSeriesAsync();
+        var season = await SeedSeasonAsync(series.Id, 1);
+        var episode = await SeedEpisodeAsync(season.Id, 1);
+        var otherEpisode = await SeedEpisodeAsync(season.Id, 2);
+        var profile = await SeedProfileAsync();
+        await SeedWatchProgressAsync(profile.Id, series.Id, episode.Id);
+        var keptProgress = await SeedWatchProgressAsync(profile.Id, series.Id, otherEpisode.Id);
+
+        await new DeleteEpisodeCommandHandler(Context).Handle(new DeleteEpisodeCommand { Id = episode.Id }, CancellationToken.None);
+
+        (await CreateContext().WatchProgresses.Select(w => w.Id).ToListAsync()).Should().Equal(keptProgress.Id);
+    }
+
+    [Fact]
     public async Task Handle_ShouldThrowNotFoundException_WhenEpisodeDoesNotExist()
     {
         Func<Task> act = () => new DeleteEpisodeCommandHandler(Context).Handle(new DeleteEpisodeCommand { Id = Guid.NewGuid() }, CancellationToken.None);

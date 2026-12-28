@@ -7,6 +7,7 @@ using StoreMovie.Api.Application.Areas.CatalogApplication.MovieCatalog.Dto;
 using StoreMovie.Api.Application.Common.Exceptions;
 using StoreMovie.Api.Application.Common.Interfaces;
 using StoreMovie.Api.Domain.Entities.Catalog;
+using StoreMovie.Api.Domain.Enums;
 
 namespace StoreMovie.Api.Application.Areas.CatalogApplication.MovieCatalog.Queries.GetByFilters;
 
@@ -42,7 +43,8 @@ public sealed class GetMovieByIdQueryHandler : IRequestHandler<GetMovieByIdQuery
 
         if (!isAdministrator)
         {
-            entityDto.MediaAssets = entityDto.MediaAssets.Where(a => a.Active).ToList();
+            // Los demás archivos se entregan por la reproducción, que exige una suscripción vigente.
+            entityDto.MediaAssets = entityDto.MediaAssets.Where(a => a.Active && a.AssetType == MediaAssetType.Trailer).ToList();
         }
 
         return entityDto;

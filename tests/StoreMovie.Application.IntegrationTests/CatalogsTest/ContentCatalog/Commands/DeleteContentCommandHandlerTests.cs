@@ -46,6 +46,25 @@ public class DeleteContentCommandHandlerTests : CatalogTestBase
     }
 
     [Fact]
+    public async Task Handle_ShouldRemoveTheEpisodeWatchProgressOfTheSeries_KeepingOtherContents()
+    {
+        var series = await SeedSeriesAsync();
+        var episode = await SeedEpisodeAsync((await SeedSeasonAsync(series.Id, 1)).Id, 1);
+        var otherSeries = await SeedSeriesAsync("Other");
+        var otherEpisode = await SeedEpisodeAsync((await SeedSeasonAsync(otherSeries.Id, 1)).Id, 1);
+        var movie = await SeedMovieAsync();
+        var profile = await SeedProfileAsync();
+        await SeedWatchProgressAsync(profile.Id, series.Id, episode.Id);
+        var keptEpisodeProgress = await SeedWatchProgressAsync(profile.Id, otherSeries.Id, otherEpisode.Id);
+        var keptMovieProgress = await SeedWatchProgressAsync(profile.Id, movie.Id);
+
+        await new DeleteContentCommandHandler(Context).Handle(new DeleteContentCommand { Id = series.Id }, CancellationToken.None);
+
+        (await CreateContext().WatchProgresses.Select(w => w.Id).ToListAsync())
+            .Should().BeEquivalentTo(new[] { keptEpisodeProgress.Id, keptMovieProgress.Id });
+    }
+
+    [Fact]
     public async Task Handle_ShouldThrowNotFoundException_WhenContentDoesNotExist()
     {
         Func<Task> act = () => new DeleteContentCommandHandler(Context).Handle(new DeleteContentCommand { Id = Guid.NewGuid() }, CancellationToken.None);

@@ -15,7 +15,7 @@ public class GetMediaAssetByOwnerQueryTests : CatalogTestBase
     public async Task Handler_ShouldReturnNothing_ToAnonymous_ForUnpublishedMovie()
     {
         var movie = await SeedMovieAsync(published: false);
-        await SeedMediaAssetAsync(contentId: movie.Id);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Trailer);
 
         var result = await CreateHandler().Handle(new GetMediaAssetByOwnerQuery { ContentId = movie.Id }, CancellationToken.None);
 
@@ -23,11 +23,14 @@ public class GetMediaAssetByOwnerQueryTests : CatalogTestBase
     }
 
     [Fact]
-    public async Task Handler_ShouldReturnOnlyActiveAssets_ToAnonymous_ForPublishedMovie()
+    public async Task Handler_ShouldReturnOnlyActiveTrailers_ToAnonymous_ForPublishedMovie()
     {
         var movie = await SeedMovieAsync(published: true);
-        var active = await SeedMediaAssetAsync(contentId: movie.Id);
-        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Subtitle, active: false);
+        var active = await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Trailer);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Trailer, active: false);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Video);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Subtitle);
+        await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Audio);
 
         var result = await CreateHandler().Handle(new GetMediaAssetByOwnerQuery { ContentId = movie.Id }, CancellationToken.None);
 
@@ -40,7 +43,8 @@ public class GetMediaAssetByOwnerQueryTests : CatalogTestBase
         var series = await SeedSeriesAsync(published: true);
         var season = await SeedSeasonAsync(series.Id, 1);
         var episode = await SeedEpisodeAsync(season.Id, 1);
-        var asset = await SeedMediaAssetAsync(episodeId: episode.Id);
+        var asset = await SeedMediaAssetAsync(episodeId: episode.Id, assetType: MediaAssetType.Trailer);
+        await SeedMediaAssetAsync(episodeId: episode.Id, assetType: MediaAssetType.Video);
         AsViewer();
 
         var result = await CreateHandler().Handle(new GetMediaAssetByOwnerQuery { EpisodeId = episode.Id }, CancellationToken.None);
@@ -54,7 +58,7 @@ public class GetMediaAssetByOwnerQueryTests : CatalogTestBase
         var series = await SeedSeriesAsync(published: false);
         var season = await SeedSeasonAsync(series.Id, 1);
         var episode = await SeedEpisodeAsync(season.Id, 1);
-        await SeedMediaAssetAsync(episodeId: episode.Id);
+        await SeedMediaAssetAsync(episodeId: episode.Id, assetType: MediaAssetType.Trailer);
         AsViewer();
 
         var result = await CreateHandler().Handle(new GetMediaAssetByOwnerQuery { EpisodeId = episode.Id }, CancellationToken.None);
@@ -107,8 +111,8 @@ public class GetMediaAssetByOwnerQueryTests : CatalogTestBase
     {
         var movie = await SeedMovieAsync(published: true);
         var otherMovie = await SeedMovieAsync("Other", published: true);
-        await SeedMediaAssetAsync(contentId: otherMovie.Id);
-        var asset = await SeedMediaAssetAsync(contentId: movie.Id);
+        await SeedMediaAssetAsync(contentId: otherMovie.Id, assetType: MediaAssetType.Trailer);
+        var asset = await SeedMediaAssetAsync(contentId: movie.Id, assetType: MediaAssetType.Trailer);
 
         var result = await CreateHandler().Handle(new GetMediaAssetByOwnerQuery { ContentId = movie.Id }, CancellationToken.None);
 
